@@ -1,0 +1,10 @@
+# 抓幀與 trace 原檔太大，只留本機
+*.rdc
+*.ngfx-capture
+*.ngfx-gputrace
+*.ngfx-gputrace.layout
+*.ngfx-proj
+# renderdoc 匯出的貼圖、模型（遊戲素材），只留本機
+RenderDoc/renderdoc-mcp-export/
+# 報告產生腳本的中間資料
+__pycache__/
