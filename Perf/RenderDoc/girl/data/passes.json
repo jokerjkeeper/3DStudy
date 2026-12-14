@@ -1,0 +1,290 @@
+[
+ {
+  "key": "misc",
+  "name": "前置（探針／小 RT）",
+  "eid": [
+   0,
+   65
+  ],
+  "ms": 0.016928000000000002,
+  "draws": 1,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 0,
+  "prims": 2,
+  "ps": 16384,
+  "samples": 16384,
+  "vs": 4,
+  "cs": 0
+ },
+ {
+  "key": "shadow",
+  "name": "主光陰影（2048×4 cascade）",
+  "eid": [
+   66,
+   2191
+  ],
+  "ms": 3.4529279999999907,
+  "draws": 400,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 1,
+  "prims": 377675,
+  "ps": 2061928,
+  "samples": 18683098,
+  "vs": 494900,
+  "cs": 0
+ },
+ {
+  "key": "ashadow",
+  "name": "附加光陰影（512²）",
+  "eid": [
+   2192,
+   2571
+  ],
+  "ms": 0.46080000000000004,
+  "draws": 50,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 1,
+  "prims": 108259,
+  "ps": 36742,
+  "samples": 256762,
+  "vs": 125327,
+  "cs": 0
+ },
+ {
+  "key": "lut",
+  "name": "內建 LUT 烘焙",
+  "eid": [
+   2572,
+   2574
+  ],
+  "ms": 0.015359999999999999,
+  "draws": 1,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 0,
+  "prims": 2,
+  "ps": 32768,
+  "samples": 32768,
+  "vs": 4,
+  "cs": 0
+ },
+ {
+  "key": "scene",
+  "name": "主 pass：場景不透明",
+  "eid": [
+   2575,
+   6082
+  ],
+  "ms": 7.269375999999977,
+  "draws": 521,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 3,
+  "prims": 217750,
+  "ps": 9523569,
+  "samples": 17195751,
+  "vs": 309434,
+  "cs": 0
+ },
+ {
+  "key": "char",
+  "name": "主 pass：角色本體",
+  "eid": [
+   6083,
+   6548
+  ],
+  "ms": 1.672192,
+  "draws": 27,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 0,
+  "prims": 82419,
+  "ps": 2265613,
+  "samples": 4151250,
+  "vs": 94231,
+  "cs": 0
+ },
+ {
+  "key": "outline",
+  "name": "主 pass：角色描邊",
+  "eid": [
+   6549,
+   6728
+  ],
+  "ms": 0.5038079999999999,
+  "draws": 21,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 0,
+  "prims": 76477,
+  "ps": 87465,
+  "samples": 129037,
+  "vs": 88764,
+  "cs": 0
+ },
+ {
+  "key": "sky",
+  "name": "主 pass：天空",
+  "eid": [
+   6729,
+   6729
+  ],
+  "ms": 0.013312000000000001,
+  "draws": 1,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 0,
+  "prims": 1680,
+  "ps": 0,
+  "samples": 0,
+  "vs": 5040,
+  "cs": 0
+ },
+ {
+  "key": "resolve1",
+  "name": "MSAA Resolve（顏色＋法線）",
+  "eid": [
+   6730,
+   6733
+  ],
+  "ms": 0.221184,
+  "draws": 0,
+  "dispatch": 0,
+  "resolve": 2,
+  "clears": 0,
+  "prims": 0,
+  "ps": 0,
+  "samples": 0,
+  "vs": 0,
+  "cs": 0
+ },
+ {
+  "key": "ss",
+  "name": "深度複製＋螢幕空間（SSAO）",
+  "eid": [
+   6734,
+   6911
+  ],
+  "ms": 4.054016,
+  "draws": 4,
+  "dispatch": 3,
+  "resolve": 2,
+  "clears": 2,
+  "prims": 8,
+  "ps": 13210848,
+  "samples": 17273088,
+  "vs": 16,
+  "cs": 7193088
+ },
+ {
+  "key": "trans",
+  "name": "半透明",
+  "eid": [
+   6912,
+   7336
+  ],
+  "ms": 0.5447679999999999,
+  "draws": 43,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 0,
+  "prims": 2298,
+  "ps": 954060,
+  "samples": 1720152,
+  "vs": 2912,
+  "cs": 0
+ },
+ {
+  "key": "taa",
+  "name": "Resolve＋歷史／遮罩",
+  "eid": [
+   7337,
+   7419
+  ],
+  "ms": 0.8376319999999999,
+  "draws": 3,
+  "dispatch": 0,
+  "resolve": 2,
+  "clears": 0,
+  "prims": 6,
+  "ps": 12192768,
+  "samples": 12192768,
+  "vs": 12,
+  "cs": 0
+ },
+ {
+  "key": "bloom",
+  "name": "Bloom",
+  "eid": [
+   7420,
+   7534
+  ],
+  "ms": 0.207872,
+  "draws": 8,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 0,
+  "prims": 16,
+  "ps": 1684956,
+  "samples": 1684956,
+  "vs": 32,
+  "cs": 0
+ },
+ {
+  "key": "comp",
+  "name": "合成（Bloom＋暗角＋LUT＋縮放）",
+  "eid": [
+   7535,
+   7560
+  ],
+  "ms": 0.14540799999999998,
+  "draws": 1,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 1,
+  "prims": 2,
+  "ps": 2073600,
+  "samples": 2073600,
+  "vs": 4,
+  "cs": 0
+ },
+ {
+  "key": "ui",
+  "name": "UI",
+  "eid": [
+   7561,
+   7600
+  ],
+  "ms": 0.11673599999999999,
+  "draws": 2,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 2,
+  "prims": 54,
+  "ps": 6220800,
+  "samples": 6220800,
+  "vs": 108,
+  "cs": 0
+ },
+ {
+  "key": "blit",
+  "name": "輸出到 BackBuffer",
+  "eid": [
+   7601,
+   7623
+  ],
+  "ms": 0.043008,
+  "draws": 1,
+  "dispatch": 0,
+  "resolve": 0,
+  "clears": 0,
+  "prims": 2,
+  "ps": 2073600,
+  "samples": 2073600,
+  "vs": 4,
+  "cs": 0
+ }
+]

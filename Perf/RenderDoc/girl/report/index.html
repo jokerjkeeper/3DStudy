@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>少女前線2：一幀的渲染技術與效能拆解（RenderDoc）</title>
+<style>
+:root { color-scheme: light; --surface:#ffffff; --surface-2:#f6f6f4; --text:#191919; --text-2:#666666;
+  --line:#e4e4e0; --series-1:#257de0; --series-2:#f47230; --accent:#ec4647;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#008a17; --c7:#6a4ce2; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --surface:#191919; --surface-2:#232323; --text:#efefef; --text-2:#9c9c9c; --line:#333; --series-1:#338ced; --series-2:#e76624; --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--surface); color:var(--text); font:16px/1.75 "Microsoft JhengHei","PingFang TC",sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:32px 24px 80px }
+h1 { font-size:30px; line-height:1.35; margin:8px 0 4px }
+h2 { font-size:23px; margin:56px 0 12px; padding-top:16px; border-top:1px solid var(--line) }
+h3 { font-size:19px; margin:32px 0 8px }
+.sub { color:var(--text-2); margin:0 0 24px }
+table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:15px }
+th,td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top }
+th { color:var(--text-2); font-weight:600 }
+td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:16px 0 }
+.tile { background:var(--surface-2); border-radius:10px; padding:14px 16px }
+.tile b { display:block; font-size:28px; line-height:1.2 }
+.tile span { color:var(--text-2); font-size:14px }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+@media (max-width:760px) { .grid2,.grid3,.grid4 { grid-template-columns:1fr 1fr } }
+figure { margin:0 }
+figure img { width:100%; display:block; border-radius:6px; background:#000; border:1px solid var(--line) }
+figcaption { font-size:13.5px; color:var(--text-2); margin-top:4px; line-height:1.5 }
+figure.wide { margin:14px 0 }
+.note { background:var(--surface-2); border-left:4px solid var(--series-1); padding:10px 14px; border-radius:4px; margin:14px 0; font-size:15px }
+.warn { border-left-color:var(--series-2) }
+.take { border-left-color:#008a17 }
+.chart { width:100%; height:auto; display:block; margin:8px 0 4px }
+.chart .grid { stroke:var(--line); stroke-width:1 }
+.chart .axis { fill:var(--text-2); font-size:12px }
+.chart .lab { fill:var(--text); font-size:13px }
+.chart .val { fill:var(--text-2); font-size:12.5px; font-variant-numeric:tabular-nums }
+.chart .bar { fill:var(--series-1) }
+.chart .bar.hl { fill:var(--series-2) }
+.chart .hit { fill:transparent }
+.chart .row:hover .hit { fill:var(--surface-2) }
+.legend { display:flex; gap:18px; font-size:14px; color:var(--text-2) }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px }
+#tip { position:fixed; pointer-events:none; background:var(--text); color:var(--surface); font-size:13px; padding:5px 9px; border-radius:6px; opacity:0; transition:opacity .1s; max-width:360px }
+code { background:var(--surface-2); padding:1px 5px; border-radius:4px; font-size:.92em }
+nav.toc { background:var(--surface-2); border-radius:10px; padding:12px 18px; font-size:15px }
+nav.toc ol { margin:4px 0; padding-left:22px }
+details { margin:10px 0 }
+summary { cursor:pointer; color:var(--text-2) }
+.tabs { position:sticky; top:0; z-index:5; background:var(--surface); display:flex; gap:4px; border-bottom:1px solid var(--line); margin:0 -24px 8px; padding:10px 24px 0 }
+.tabs button { font:inherit; font-size:15px; border:1px solid var(--line); border-bottom:none; background:var(--surface-2); color:var(--text-2); padding:7px 16px; border-radius:8px 8px 0 0; cursor:pointer }
+.tabs button[aria-selected=true] { background:var(--surface); color:var(--text); font-weight:700; border-color:var(--line); margin-bottom:-1px; border-bottom:1px solid var(--surface) }
+.legend.wrap { flex-wrap:wrap; gap:8px 18px; margin-top:10px }
+.chart .fb { stroke:var(--text-2); stroke-dasharray:3 3; stroke-width:1 }
+.chart .xh { stroke:var(--text); stroke-width:1 }
+td.hot { color:var(--series-2); font-weight:700 }
+h4 { font-size:15px; margin:18px 0 0; color:var(--text-2); font-weight:600 }
+.shots figure img { background:#000 }
+
+.pill { display:inline-block; font-size:12.5px; padding:1px 8px; border-radius:10px; background:var(--surface-2); color:var(--text-2); margin-left:6px }
+td.good { color:#008a17; font-weight:700 }
+</style></head>
+<body><main>
+<p class="sub">渲染解析 · 2026-12-14 · 資料來源：RenderDoc 1.44 抓幀 <code>girl.rdc</code>（D3D11）＋重播時逐事件 GPU 計時</p>
+<h1>少女前線2：一幀畫面是怎麼畫出來的，時間花在哪</h1>
+<p class="sub">Unity URP（PC 版、D3D11）、輸出 1920×1080，內部以 2688×1512 渲染。量測機 RTX 3060（驅動 610.88）。貼圖名 <code>c_GrozaSR01_*</code>、<code>s_slg_*</code> 推測為《少女前線2：追放》，未證實。</p>
+
+<figure class=""><img src="img/final.jpg" loading="lazy" alt="這次分析的那一幀（最終輸出）：主角格羅扎蹲在有屋頂的平台上，後面是城市背景"><figcaption>這次分析的那一幀（最終輸出）：主角格羅扎蹲在有屋頂的平台上，後面是城市背景</figcaption></figure>
+
+<div class="tiles">
+<div class="tile"><b>19.6 ms</b><span>這一幀的 GPU 時間（重播逐事件加總）</span></div>
+<div class="tile"><b>2688×1512</b><span>內部解析度：輸出的 1.4 倍，像素量 ×1.96，另加 2x MSAA、TAA</span></div>
+<div class="tile"><b>7.3 ms</b><span>場景不透明物（37.1%），其中 282 個 draw 完全被擋住</span></div>
+<div class="tile"><b>2.03 ms</b><span>單一事件最貴：GTAO 環境光遮蔽的 compute</span></div>
+<div class="tile"><b>3.9 ms</b><span>陰影（20.0%），450 個 draw</span></div>
+<div class="tile"><b>1084</b><span>draw；整幀 API 呼叫 7,623 次（SRP Batcher 開啟）</span></div>
+</div>
+
+<nav class="toc"><b>目錄</b><ol>
+<li><a href="#method">資料怎麼來的</a></li><li><a href="#overview">一幀的時間花在哪</a></li>
+<li><a href="#res">解析度：1.4 倍＋MSAA＋TAA</a></li><li><a href="#shadow">陰影</a></li>
+<li><a href="#scene">主 pass：場景與 overdraw</a></li><li><a href="#char">主 pass：角色與描邊</a></li>
+<li><a href="#ao">GTAO 與 MSAA 搬運鏈</a></li><li><a href="#taa">半透明與 TAA</a></li>
+<li><a href="#post">Bloom 與合成</a></li><li><a href="#cpu">CPU 端：SRP Batcher</a></li>
+<li><a href="#mem">記憶體</a></li><li><a href="#opt">優化建議（依效益排序）</a></li>
+<li><a href="#learn">值得借鏡的做法</a></li><li><a href="#super1">對 Super1 的啟示</a></li></ol></nav>
+
+<h2 id="method">1. 資料怎麼來的</h2>
+<table>
+<tr><th>項目</th><th>做法</th></tr>
+<tr><td>抓幀</td><td>RenderDoc 1.44，D3D11，1920×1080，2026-11-30 抓取（771 MB）</td></tr>
+<tr><td>GPU 時間</td><td>RenderDoc 內建 Python 的 <code>FetchCounters</code>：<code>EventGPUDuration</code> 量 3 次取中位數，另取 SamplesPassed、PS／VS／CS 呼叫數、光柵化三角形數</td></tr>
+<tr><td>pass 分段</td><td>依 RT、viewport、shader 切換分段（Unity 的 D3D11 版沒有留 debug marker）；GTAO 的名字來自 compute shader 資源名 <code>GTAOComputeShader.GTAOMain</code></td></tr>
+<tr><td>overdraw</td><td>RenderDoc 的 Quad Overdraw 疊圖，存成浮點 EXR 後上色</td></tr>
+<tr><td>腳本</td><td><code>report/tools/</code>：<code>perf_counters.py</code>、<code>extract.py</code>、<code>api_hist.py</code>、<code>passes.py</code>、<code>prep_img.py</code>、<code>gen_html.py</code></td></tr>
+</table>
+<div class="note warn"><b>使用限制</b>：重播時 GPU 是一個事件一個事件量，事件之間會排空管線，加總會比遊戲實際執行時長；小 draw 特別會被高估。<b>比例</b>比絕對值可靠。另外這是 PC 版，手機版的設定（解析度、陰影、AO）很可能不同。</div>
+
+<h2 id="overview">2. 一幀的時間花在哪</h2>
+<p>依 pass 分段（滑鼠移到長條上看細節）。橘色是三大項：場景不透明物、GTAO 那一串、主光陰影，合計 75.5%。</p>
+<svg class="chart" viewBox="0 0 1000 368" role="img" aria-label="長條圖">
+<line x1="260.0" y1="0" x2="260.0" y2="344" class="grid"/>
+<text x="260.0" y="360" class="axis" text-anchor="middle">0.00</text>
+<line x1="422.5" y1="0" x2="422.5" y2="344" class="grid"/>
+<text x="422.5" y="360" class="axis" text-anchor="middle">1.82</text>
+<line x1="585.0" y1="0" x2="585.0" y2="344" class="grid"/>
+<text x="585.0" y="360" class="axis" text-anchor="middle">3.63</text>
+<line x1="747.5" y1="0" x2="747.5" y2="344" class="grid"/>
+<text x="747.5" y="360" class="axis" text-anchor="middle">5.45</text>
+<line x1="910.0" y1="0" x2="910.0" y2="344" class="grid"/>
+<text x="910.0" y="360" class="axis" text-anchor="middle">7.27</text>
+<g class="row" data-tip="主 pass：場景不透明：7.269 ms（37.1%），draw 521、dispatch 0、resolve 0"><rect x="0" y="2" width="1000" height="26" class="hit"/><text x="252" y="19.0" class="lab" text-anchor="end">主 pass：場景不透明</text><path d="M260,7 h646.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-646.0 z" class="bar hl"/><text x="916.0" y="19.0" class="val">7.27 ms</text></g>
+<g class="row" data-tip="深度複製＋螢幕空間（SSAO）：4.054 ms（20.7%），draw 4、dispatch 3、resolve 2"><rect x="0" y="28" width="1000" height="26" class="hit"/><text x="252" y="45.0" class="lab" text-anchor="end">深度複製＋螢幕空間（SSAO）</text><path d="M260,33 h358.5 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-358.5 z" class="bar hl"/><text x="628.5" y="45.0" class="val">4.05 ms</text></g>
+<g class="row" data-tip="主光陰影（2048×4 cascade）：3.453 ms（17.6%），draw 400、dispatch 0、resolve 0"><rect x="0" y="54" width="1000" height="26" class="hit"/><text x="252" y="71.0" class="lab" text-anchor="end">主光陰影（2048×4 cascade）</text><path d="M260,59 h304.7 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-304.7 z" class="bar hl"/><text x="574.7" y="71.0" class="val">3.45 ms</text></g>
+<g class="row" data-tip="主 pass：角色本體：1.672 ms（8.5%），draw 27、dispatch 0、resolve 0"><rect x="0" y="80" width="1000" height="26" class="hit"/><text x="252" y="97.0" class="lab" text-anchor="end">主 pass：角色本體</text><path d="M260,85 h145.5 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-145.5 z" class="bar"/><text x="415.5" y="97.0" class="val">1.67 ms</text></g>
+<g class="row" data-tip="Resolve＋歷史／遮罩：0.838 ms（4.3%），draw 3、dispatch 0、resolve 2"><rect x="0" y="106" width="1000" height="26" class="hit"/><text x="252" y="123.0" class="lab" text-anchor="end">Resolve＋歷史／遮罩</text><path d="M260,111 h70.9 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-70.9 z" class="bar"/><text x="340.9" y="123.0" class="val">0.84 ms</text></g>
+<g class="row" data-tip="半透明：0.545 ms（2.8%），draw 43、dispatch 0、resolve 0"><rect x="0" y="132" width="1000" height="26" class="hit"/><text x="252" y="149.0" class="lab" text-anchor="end">半透明</text><path d="M260,137 h44.7 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-44.7 z" class="bar"/><text x="314.7" y="149.0" class="val">0.54 ms</text></g>
+<g class="row" data-tip="主 pass：角色描邊：0.504 ms（2.6%），draw 21、dispatch 0、resolve 0"><rect x="0" y="158" width="1000" height="26" class="hit"/><text x="252" y="175.0" class="lab" text-anchor="end">主 pass：角色描邊</text><path d="M260,163 h41.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-41.0 z" class="bar"/><text x="311.0" y="175.0" class="val">0.50 ms</text></g>
+<g class="row" data-tip="附加光陰影（512²）：0.461 ms（2.4%），draw 50、dispatch 0、resolve 0"><rect x="0" y="184" width="1000" height="26" class="hit"/><text x="252" y="201.0" class="lab" text-anchor="end">附加光陰影（512²）</text><path d="M260,189 h37.2 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-37.2 z" class="bar"/><text x="307.2" y="201.0" class="val">0.46 ms</text></g>
+<g class="row" data-tip="MSAA Resolve（顏色＋法線）：0.221 ms（1.1%），draw 0、dispatch 0、resolve 2"><rect x="0" y="210" width="1000" height="26" class="hit"/><text x="252" y="227.0" class="lab" text-anchor="end">MSAA Resolve（顏色＋法線）</text><path d="M260,215 h15.8 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-15.8 z" class="bar"/><text x="285.8" y="227.0" class="val">0.22 ms</text></g>
+<g class="row" data-tip="Bloom：0.208 ms（1.1%），draw 8、dispatch 0、resolve 0"><rect x="0" y="236" width="1000" height="26" class="hit"/><text x="252" y="253.0" class="lab" text-anchor="end">Bloom</text><path d="M260,241 h14.6 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-14.6 z" class="bar"/><text x="284.6" y="253.0" class="val">0.21 ms</text></g>
+<g class="row" data-tip="合成（Bloom＋暗角＋LUT＋縮放）：0.145 ms（0.7%），draw 1、dispatch 0、resolve 0"><rect x="0" y="262" width="1000" height="26" class="hit"/><text x="252" y="279.0" class="lab" text-anchor="end">合成（Bloom＋暗角＋LUT＋縮放）</text><path d="M260,267 h9.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-9.0 z" class="bar"/><text x="279.0" y="279.0" class="val">0.15 ms</text></g>
+<g class="row" data-tip="UI：0.117 ms（0.6%），draw 2、dispatch 0、resolve 0"><rect x="0" y="288" width="1000" height="26" class="hit"/><text x="252" y="305.0" class="lab" text-anchor="end">UI</text><path d="M260,293 h6.4 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-6.4 z" class="bar"/><text x="276.4" y="305.0" class="val">0.12 ms</text></g>
+<g class="row" data-tip="輸出到 BackBuffer：0.043 ms（0.2%），draw 1、dispatch 0、resolve 0"><rect x="0" y="314" width="1000" height="26" class="hit"/><text x="252" y="331.0" class="lab" text-anchor="end">輸出到 BackBuffer</text><path d="M260,319 h0.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-0.0 z" class="bar"/><text x="270.0" y="331.0" class="val">0.04 ms</text></g>
+</svg>
+
+<table>
+<tr><th>順序</th><th>Pass</th><th>事件</th><th>畫到哪裡</th><th class="num">draw</th><th class="num">GPU</th><th class="num">佔比</th></tr>
+<tr><td>1</td><td>主光陰影（4 層 cascade）</td><td>66–2191</td><td>4096² 圖集，每層 2048²</td><td class="num">400</td><td class="num">3.45 ms</td><td class="num">17.6%</td></tr>
+<tr><td>2</td><td>附加光陰影</td><td>2192–2571</td><td>512²（一盞聚光燈）</td><td class="num">50</td><td class="num">0.46 ms</td><td class="num">2.4%</td></tr>
+<tr><td>3</td><td>調色 LUT 烘焙</td><td>2572</td><td>1024×32</td><td class="num">1</td><td class="num">0.015 ms</td><td class="num">0.1%</td></tr>
+<tr><td>4</td><td>主 pass：場景不透明</td><td>2577–6082</td><td>2688×1512，2x MSAA，RT0 HDR 顏色＋RT1 法線</td><td class="num">521</td><td class="num hot">7.27 ms</td><td class="num">37.1%</td></tr>
+<tr><td>5</td><td>主 pass：角色本體</td><td>6083–6534</td><td>同上</td><td class="num">27</td><td class="num">1.67 ms</td><td class="num">8.5%</td></tr>
+<tr><td>6</td><td>主 pass：角色描邊</td><td>6549–6712</td><td>同上</td><td class="num">21</td><td class="num">0.50 ms</td><td class="num">2.6%</td></tr>
+<tr><td>7</td><td>天空（最後畫）</td><td>6729</td><td>同上</td><td class="num">1</td><td class="num">0.013 ms</td><td class="num">0.1%</td></tr>
+<tr><td>8</td><td>Resolve 顏色、法線</td><td>6730–6731</td><td></td><td class="num">0</td><td class="num">0.22 ms</td><td class="num">1.1%</td></tr>
+<tr><td>9</td><td>深度複製＋GTAO＋AO 合成</td><td>6734–6864</td><td>半尺寸計算、全尺寸合成</td><td class="num">4＋3 dispatch</td><td class="num hot">4.05 ms</td><td class="num">20.7%</td></tr>
+<tr><td>10</td><td>半透明</td><td>6912–7336</td><td>2688×1512 MSAA</td><td class="num">43</td><td class="num">0.54 ms</td><td class="num">2.8%</td></tr>
+<tr><td>11</td><td>Resolve＋TAA</td><td>7337–7399</td><td>HistoryBuffers</td><td class="num">3</td><td class="num">0.84 ms</td><td class="num">4.3%</td></tr>
+<tr><td>12</td><td>Bloom</td><td>7420–7532</td><td>1344 → 84 → 672</td><td class="num">8</td><td class="num">0.21 ms</td><td class="num">1.1%</td></tr>
+<tr><td>13</td><td>合成（縮回 1080p＋Bloom＋暗角＋LUT）</td><td>7558</td><td>1920×1080</td><td class="num">1</td><td class="num">0.15 ms</td><td class="num">0.7%</td></tr>
+<tr><td>14</td><td>UI、輸出</td><td>7581–7616</td><td>1920×1080</td><td class="num">3</td><td class="num">0.16 ms</td><td class="num">0.8%</td></tr>
+</table>
+
+<h3>draw 數分布</h3>
+<p>陰影（主光＋附加光）450 個 draw，佔 42%，幾乎和場景本體一樣多。</p>
+<svg class="chart" viewBox="0 0 1000 264" role="img" aria-label="長條圖">
+<line x1="260.0" y1="0" x2="260.0" y2="240" class="grid"/>
+<text x="260.0" y="256" class="axis" text-anchor="middle">0</text>
+<line x1="422.5" y1="0" x2="422.5" y2="240" class="grid"/>
+<text x="422.5" y="256" class="axis" text-anchor="middle">130</text>
+<line x1="585.0" y1="0" x2="585.0" y2="240" class="grid"/>
+<text x="585.0" y="256" class="axis" text-anchor="middle">260</text>
+<line x1="747.5" y1="0" x2="747.5" y2="240" class="grid"/>
+<text x="747.5" y="256" class="axis" text-anchor="middle">391</text>
+<line x1="910.0" y1="0" x2="910.0" y2="240" class="grid"/>
+<text x="910.0" y="256" class="axis" text-anchor="middle">521</text>
+<g class="row" data-tip="主 pass：場景不透明：521 個 draw，217,750 個三角形"><rect x="0" y="2" width="1000" height="26" class="hit"/><text x="252" y="19.0" class="lab" text-anchor="end">主 pass：場景不透明</text><path d="M260,7 h646.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-646.0 z" class="bar"/><text x="916.0" y="19.0" class="val">521</text></g>
+<g class="row" data-tip="主光陰影（2048×4 cascade）：400 個 draw，377,675 個三角形"><rect x="0" y="28" width="1000" height="26" class="hit"/><text x="252" y="45.0" class="lab" text-anchor="end">主光陰影（2048×4 cascade）</text><path d="M260,33 h495.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-495.0 z" class="bar hl"/><text x="765.0" y="45.0" class="val">400</text></g>
+<g class="row" data-tip="附加光陰影（512²）：50 個 draw，108,259 個三角形"><rect x="0" y="54" width="1000" height="26" class="hit"/><text x="252" y="71.0" class="lab" text-anchor="end">附加光陰影（512²）</text><path d="M260,59 h58.4 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-58.4 z" class="bar hl"/><text x="328.4" y="71.0" class="val">50</text></g>
+<g class="row" data-tip="半透明：43 個 draw，2,298 個三角形"><rect x="0" y="80" width="1000" height="26" class="hit"/><text x="252" y="97.0" class="lab" text-anchor="end">半透明</text><path d="M260,85 h49.6 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-49.6 z" class="bar"/><text x="319.6" y="97.0" class="val">43</text></g>
+<g class="row" data-tip="主 pass：角色本體：27 個 draw，82,419 個三角形"><rect x="0" y="106" width="1000" height="26" class="hit"/><text x="252" y="123.0" class="lab" text-anchor="end">主 pass：角色本體</text><path d="M260,111 h29.7 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-29.7 z" class="bar"/><text x="299.7" y="123.0" class="val">27</text></g>
+<g class="row" data-tip="主 pass：角色描邊：21 個 draw，76,477 個三角形"><rect x="0" y="132" width="1000" height="26" class="hit"/><text x="252" y="149.0" class="lab" text-anchor="end">主 pass：角色描邊</text><path d="M260,137 h22.2 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-22.2 z" class="bar"/><text x="292.2" y="149.0" class="val">21</text></g>
+<g class="row" data-tip="Bloom：8 個 draw，16 個三角形"><rect x="0" y="158" width="1000" height="26" class="hit"/><text x="252" y="175.0" class="lab" text-anchor="end">Bloom</text><path d="M260,163 h6.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-6.0 z" class="bar"/><text x="276.0" y="175.0" class="val">8</text></g>
+<g class="row" data-tip="深度複製＋螢幕空間（SSAO）：4 個 draw，8 個三角形"><rect x="0" y="184" width="1000" height="26" class="hit"/><text x="252" y="201.0" class="lab" text-anchor="end">深度複製＋螢幕空間（SSAO）</text><path d="M260,189 h1.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-1.0 z" class="bar"/><text x="271.0" y="201.0" class="val">4</text></g>
+<g class="row" data-tip="Resolve＋歷史／遮罩：3 個 draw，6 個三角形"><rect x="0" y="210" width="1000" height="26" class="hit"/><text x="252" y="227.0" class="lab" text-anchor="end">Resolve＋歷史／遮罩</text><path d="M260,215 h0.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-0.0 z" class="bar"/><text x="270.0" y="227.0" class="val">3</text></g>
+</svg>
+
+<h2 id="res">3. 解析度：1.4 倍超取樣＋2x MSAA＋TAA</h2>
+<div class="grid2">
+<figure class=""><img src="img/with_outline.jpg" loading="lazy" alt="主 pass 結束時的 HDR 顏色（2688×1512、2x MSAA）"><figcaption>主 pass 結束時的 HDR 顏色（2688×1512、2x MSAA）</figcaption></figure>
+<figure class=""><img src="img/normal.jpg" loading="lazy" alt="RT1：主 pass 同時寫出的八面體編碼法線，給 GTAO 用"><figcaption>RT1：主 pass 同時寫出的八面體編碼法線，給 GTAO 用</figcaption></figure>
+</div>
+<p>主畫面以 <b>2688×1512</b> 渲染（URP Render Scale 1.4），像素量是 1080p 的 <b>1.96 倍</b>；上面再疊 <b>2x MSAA</b>，後面又有 <b>TAA</b>。等於三種抗鋸齒同時開：</p>
+<table>
+<tr><th>抗鋸齒</th><th>證據</th><th>成本</th></tr>
+<tr><td>超取樣 1.4 倍</td><td>主 RT 2688×1512，最後在合成時縮回 1920×1080</td><td>所有「每像素」成本 ×1.96：場景著色、GTAO、TAA、Resolve、複製</td></tr>
+<tr><td>2x MSAA</td><td><code>TempBuffer 37</code>（R16G16B16A16）與深度都是 2 取樣；SamplesPassed ≈ PS 呼叫數 ×2</td><td>顏色＋深度 124 MB；6 次 Resolve 共 0.72 ms</td></tr>
+<tr><td>TAA</td><td>事件 7361：讀上一幀 <code>HistoryBuffers</code>，5 點鄰域算平均與標準差做 variance clipping，再銳化</td><td>0.61 ms</td></tr>
+</table>
+<div class="note warn"><b>看法</b>：1.4 倍超取樣是最大的單一旋鈕。粗估「跟解析度成正比」的工作（場景著色、GTAO、TAA、Resolve、複製）約 13～15 ms，降回 1.0 倍會乘上 0.51，<b>約可省 5～7 ms</b>（估算，沒有實測）。這看起來是 PC 的高畫質設定，TAA 已經在做時間累積，MSAA 和超取樣可以二選一或都關。</div>
+<div class="note">訂正舊文件：<code>docs/girl_rdc_toon_bloom.md</code> 的 Unity 重建用了 4x MSAA，這次從貼圖的 <code>msSamp</code> 讀到遊戲是 <b>2x</b>。</div>
+
+<h2 id="shadow">4. 陰影：3.9 ms、450 個 draw</h2>
+<div class="grid2">
+<figure class=""><img src="img/shadow_main.jpg" loading="lazy" alt="主光陰影圖集 4096²（紅線分隔 4 層 cascade，左上最近、右下最遠）"><figcaption>主光陰影圖集 4096²（紅線分隔 4 層 cascade，左上最近、右下最遠）</figcaption></figure>
+<div>
+<table>
+<tr><th>層</th><th class="num">draw</th><th class="num">三角形</th><th class="num">GPU</th></tr>
+<tr><td>第 0 層（最近）</td><td class="num">24</td><td class="num">71.6 千</td><td class="num">0.31 ms</td></tr><tr><td>第 1 層</td><td class="num">32</td><td class="num">65.2 千</td><td class="num">0.35 ms</td></tr><tr><td>第 2 層</td><td class="num">112</td><td class="num">106.9 千</td><td class="num">1.01 ms</td></tr><tr><td>第 3 層（最遠）</td><td class="num">232</td><td class="num">134.0 千</td><td class="num">1.76 ms</td></tr><tr><td>附加光（聚光燈）512²</td><td class="num">50</td><td class="num">108.3 千</td><td class="num">0.46 ms</td></tr>
+</table>
+<svg class="chart" viewBox="0 0 1000 160" role="img" aria-label="長條圖">
+<line x1="220.0" y1="0" x2="220.0" y2="136" class="grid"/>
+<text x="220.0" y="152" class="axis" text-anchor="middle">0.00</text>
+<line x1="392.5" y1="0" x2="392.5" y2="136" class="grid"/>
+<text x="392.5" y="152" class="axis" text-anchor="middle">0.44</text>
+<line x1="565.0" y1="0" x2="565.0" y2="136" class="grid"/>
+<text x="565.0" y="152" class="axis" text-anchor="middle">0.88</text>
+<line x1="737.5" y1="0" x2="737.5" y2="136" class="grid"/>
+<text x="737.5" y="152" class="axis" text-anchor="middle">1.32</text>
+<line x1="910.0" y1="0" x2="910.0" y2="136" class="grid"/>
+<text x="910.0" y="152" class="axis" text-anchor="middle">1.76</text>
+<g class="row" data-tip="第 0 層（最近）：24 個 draw、71,643 個三角形、0.308 ms"><rect x="0" y="2" width="1000" height="26" class="hit"/><text x="212" y="19.0" class="lab" text-anchor="end">第 0 層（最近）</text><path d="M220,7 h117.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-117.0 z" class="bar"/><text x="347.0" y="19.0" class="val">0.31 ms</text></g>
+<g class="row" data-tip="第 1 層：32 個 draw、65,175 個三角形、0.354 ms"><rect x="0" y="28" width="1000" height="26" class="hit"/><text x="212" y="45.0" class="lab" text-anchor="end">第 1 層</text><path d="M220,33 h135.1 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-135.1 z" class="bar"/><text x="365.1" y="45.0" class="val">0.35 ms</text></g>
+<g class="row" data-tip="第 2 層：112 個 draw、106,884 個三角形、1.012 ms"><rect x="0" y="54" width="1000" height="26" class="hit"/><text x="212" y="71.0" class="lab" text-anchor="end">第 2 層</text><path d="M220,59 h393.3 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-393.3 z" class="bar"/><text x="623.3" y="71.0" class="val">1.01 ms</text></g>
+<g class="row" data-tip="第 3 層（最遠）：232 個 draw、133,973 個三角形、1.757 ms"><rect x="0" y="80" width="1000" height="26" class="hit"/><text x="212" y="97.0" class="lab" text-anchor="end">第 3 層（最遠）</text><path d="M220,85 h686.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-686.0 z" class="bar hl"/><text x="916.0" y="97.0" class="val">1.76 ms</text></g>
+<g class="row" data-tip="附加光（聚光燈）512²：50 個 draw、108,259 個三角形、0.459 ms"><rect x="0" y="106" width="1000" height="26" class="hit"/><text x="212" y="123.0" class="lab" text-anchor="end">附加光（聚光燈）512²</text><path d="M220,111 h176.1 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-176.1 z" class="bar"/><text x="406.1" y="123.0" class="val">0.46 ms</text></g>
+</svg>
+</div>
+</div>
+<p>由近到遠 draw 數是 24 → 32 → 112 → <b>232</b>。越遠的層涵蓋越大的範圍，城市背景的建築、管線、鐵架全部畫進去，第 3 層一層就佔陰影時間的一半。</p>
+<table>
+<tr><th>觀察</th><th>數據</th><th>意義</th></tr>
+<tr><td>場景用了 lightmap＋<b>shadowmask</b></td><td>場景 shader 同時綁 <code>Lightmap-0_comp_shadowmask</code> 和 <code>_MainLightShadowmap</code></td><td>這是 Unity 的 <b>Distance Shadowmask</b>：陰影距離內的靜態物件仍然每幀畫即時陰影。改成 Shadowmask 模式，靜態物件就不用進陰影圖，只剩角色和動態物件</td></tr>
+<tr><td>小物件也投影</td><td>185 / 450 個陰影 draw 不到 300 個三角形</td><td>小物件的影子在遠層只有幾個 texel，可關投影</td></tr>
+<tr><td>畫了但沒寫進任何 texel</td><td>82 個陰影 draw 的 SamplesPassed = 0，0.46 ms</td><td>完全被別的投影物擋住（或範圍外），白畫</td></tr>
+<tr><td>聚光燈陰影 512² 要 0.46 ms</td><td>50 個 draw、108 千個三角形</td><td>圖很小但頂點量大，是頂點瓶頸；燈和場景都不動，可以只在角色移動時更新或烘焙</td></tr>
+</table>
+<p>角色本身的陰影：主角在第 0、1 層各畫一次（見舊文件 2 節「角色陰影 39 個 draw」），佔陰影的比例不高。</p>
+
+<h2 id="scene">5. 主 pass：場景不透明物 7.27 ms</h2>
+<div class="grid2">
+<figure class=""><img src="img/scene_only.jpg" loading="lazy" alt="場景畫完、角色還沒畫（事件 6082）"><figcaption>場景畫完、角色還沒畫（事件 6082）</figcaption></figure>
+<figure class=""><img src="img/od_all.jpg" loading="lazy" alt="Quad overdraw（整個主 pass）：平均 3.4、中位數 2、前 10% 達 7 次以上"><figcaption>Quad overdraw（整個主 pass）：平均 3.4、中位數 2、前 10% 達 7 次以上</figcaption></figure>
+</div>
+<p>場景 521 個 draw，其中 384 個用同一個 PS（5165），佔 5.8 ms。這個 shader 每個 draw 綁 <b>10 張貼圖</b>：反射探針、lightmap、shadowmask、兩張陰影圖、底色／法線／<code>smoe</code>（smoothness、metallic、AO、emission 打包），加上 <code>rain_normal_02</code>、<code>rain_mask</code>（<b>下雨的地面濕潤與漣漪</b>是寫在通用場景 shader 裡）。</p>
+
+<h3>最大的浪費：282 個 draw 完全被擋住</h3>
+<table>
+<tr><th>項目</th><th class="num">數值</th></tr>
+<tr><td>場景 draw 中 SamplesPassed = 0、但有三角形進光柵化（在視錐內、被前面擋住）</td><td class="num hot">282 / 521（54%）</td></tr>
+<tr><td>這些 draw 的三角形</td><td class="num">91.8 千（場景的 42%）</td></tr>
+<tr><td>這些 draw 的 GPU 時間</td><td class="num hot">1.75 ms（場景 pass 的 24%）</td></tr>
+<tr><td>半透明 draw 中完全沒畫出來的</td><td class="num">22 / 43</td></tr>
+</table>
+<p>大多是 <code>s_slg_rooftop03</code>（70 個）、<code>building_g07／g08</code>、<code>StreetBuilding</code> 等背景建築的零件。鏡頭被角色和右邊的牆擋住大半，背後的城市還是整套送出去。Unity 的視錐剔除有做（只有 9 個 draw 完全在畫面外），但<b>沒有遮擋剔除</b>，或是 Occlusion Culling 沒烘、沒涵蓋這些物件。</p>
+
+<h3>Overdraw</h3>
+<p>23% 的像素被 shade 5 次以上、8% 在 8 次以上。熱點在兩處：</p>
+<ul>
+<li><b>遠景建築和植物</b>：細碎的網格疊在一起，quad 效率差（一個 2×2 quad 只覆蓋到 1～2 個像素也要算 4 個）。</li>
+<li><b>角色頭髮、外套</b>：頭髮一片一片畫，每片後面再跟一個寫 stencil 的 draw；細三角形的 quad 浪費很明顯。</li>
+</ul>
+<p>沒有深度預先 pass（depth prepass）。Unity 的不透明物通常由近到遠排序，遠景的像素多半能被 early-Z 擋掉；但被擋住的 draw 仍然付了頂點與光柵化的成本（上一小節）。</p>
+
+<h2 id="char">6. 主 pass：角色與描邊 2.18 ms</h2>
+<div class="grid2">
+<figure class=""><img src="img/with_char_crop.jpg" loading="lazy" alt="角色本體畫完（事件 6534）"><figcaption>角色本體畫完（事件 6534）</figcaption></figure>
+<figure class=""><img src="img/with_outline_crop.jpg" loading="lazy" alt="描邊畫完（事件 6712）：背面外擴，頭髮是深棕色的框"><figcaption>描邊畫完（事件 6712）：背面外擴，頭髮是深棕色的框</figcaption></figure>
+</div>
+<p>一個角色 27 個本體 draw＋21 個描邊 draw、159 千個三角形，共 2.18 ms（11.1%）。最貴的是外套（6286，關背面剔除的雙面材質，0.39 ms）和身體（6083，0.36 ms）。</p>
+<p>渲染技術（PBR 打底＋Ramp 色帶、臉部 SDF 陰影、頭髮天使環、平滑法線描邊）已在 <code>docs/girl_rdc_toon_bloom.md</code> 詳細拆解並在 Unity 重建驗證，這裡只看成本：</p>
+<table>
+<tr><th>做法</th><th>成本面的意義</th></tr>
+<tr><td>描邊用「同一網格再畫一次、剔除正面」</td><td>21 個 draw、76 千三角形，但只有 87 千次 PS（外圈很細），0.50 ms。頂點成本為主</td></tr>
+<tr><td>描邊也寫法線到 RT1</td><td>GTAO 不會在描邊處算錯，免一個額外 pass</td></tr>
+<tr><td>臉用 SDF 貼圖，不吃法線</td><td>省掉臉部的法線貼圖與複雜光照</td></tr>
+<tr><td>天空最後畫</td><td>天空 draw 的 PS 呼叫數是 <b>0</b>：整片被擋住，幾乎不花時間</td></tr>
+</table>
+
+<h2 id="ao">7. GTAO 與 MSAA 搬運鏈：4.05 ms</h2>
+<div class="grid2">
+<figure class=""><img src="img/cs_6797_uav0.jpg" loading="lazy" alt="GTAO 原始結果（半解析度，有雜訊）"><figcaption>GTAO 原始結果（半解析度，有雜訊）</figcaption></figure>
+<figure class=""><img src="img/cs_6821_uav0.jpg" loading="lazy" alt="兩次模糊後（全解析度）"><figcaption>兩次模糊後（全解析度）</figcaption></figure>
+</div>
+<table>
+<tr><th class="num">事件</th><th>內容</th><th class="num">GPU</th></tr>
+<tr><td class="num">6734</td><td>清深度</td><td class="num">0.020 ms</td></tr><tr><td class="num">6753</td><td>MSAA 深度 → 單取樣深度（PS 寫 oDepth）</td><td class="num">0.138 ms</td></tr><tr><td class="num">6757</td><td>Resolve</td><td class="num">0.138 ms</td></tr><tr><td class="num">6783</td><td>顏色複製一份（Blit）</td><td class="num">0.140 ms</td></tr><tr><td class="num">6797</td><td><b>GTAO 主計算</b>（半解析度 1344×756，32×32 執行緒群組）</td><td class="num hot">2.025 ms</td></tr><tr><td class="num">6809</td><td>水平模糊（2688×756）</td><td class="num">0.389 ms</td></tr><tr><td class="num">6821</td><td>垂直模糊（升回 2688×1512）</td><td class="num hot">0.783 ms</td></tr><tr><td class="num">6842</td><td>AO 合成回 MSAA 顏色（全螢幕 2x MSAA）</td><td class="num">0.206 ms</td></tr><tr><td class="num">6843</td><td>再 Resolve 一次</td><td class="num">0.135 ms</td></tr>
+<tr><td></td><td><b>合計</b></td><td class="num"><b>3.98 ms</b></td></tr>
+</table>
+<p>環境光遮蔽用的是 <b>GTAO</b>（Ground Truth AO，compute shader <code>GTAOComputeShader</code>，不是 URP 內建的 SSAO），在半解析度算、兩次可分離模糊、再合成回主畫面。</p>
+<div class="note warn"><b>為什麼 GTAO 要 2.0 ms</b>：從反組譯看，(1) 半解析度的執行緒去讀<b>全解析度</b>的深度（<code>TempBuffer 17</code>，2688×1512），每個像素展開 4 個方向、每方向多次 <code>sample_l</code>，貼圖快取命中差；(2) 執行緒群組 32×32＝1024，是 D3D11 的上限，暫存器一多 occupancy 就低。改用半解析度（或 mip 鏈）深度、8×8 群組，是常見的優化。</div>
+<div class="note"><b>MSAA 的搬運代價</b>：主畫面是 MSAA，螢幕空間效果卻要單取樣的輸入，所以要 Resolve → 複製 → 算 AO → <b>合成回 MSAA 緩衝</b> → 再 Resolve。整幀 6 次 Resolve＋4 次全螢幕複製＋清除，共 1.34 ms（6.8%），全是頻寬，沒有畫出新東西。不用 MSAA（只靠 TAA）這整段幾乎都能拿掉。</div>
+
+<h2 id="taa">8. 半透明與 TAA</h2>
+<div class="grid2">
+<figure class=""><img src="img/od_trans.jpg" loading="lazy" alt="半透明的 overdraw：只蓋到 14% 的畫面，多在遠景"><figcaption>半透明的 overdraw：只蓋到 14% 的畫面，多在遠景</figcaption></figure>
+<figure class=""><img src="img/taa_7361.jpg" loading="lazy" alt="TAA 輸出（事件 7361，寫進 HistoryBuffers0）"><figcaption>TAA 輸出（事件 7361，寫進 HistoryBuffers0）</figcaption></figure>
+</div>
+<p>半透明 43 個 draw、0.54 ms，不貴；但其中 22 個完全沒畫出像素。事件 6864 先把顏色縮成半尺寸（1344×756），應該是給半透明讀的 <code>_CameraOpaqueTexture</code>（扭曲、折射用）。</p>
+<p>TAA（PS 3772）的做法：</p>
+<ul>
+<li><b>沒有 motion vector</b>：用深度和上一幀的相機矩陣重投影（只處理相機移動，角色自己的動作不在內）。</li>
+<li>5 點十字鄰域，以 <code>1/(1+亮度)</code> 加權，算平均和標準差做 <b>variance clipping</b>（±1.5σ）。</li>
+<li>用<b>上一幀深度</b>（事件 7378 把這一幀深度存起來給下一幀用）比對最小／最大深度，偵測被遮住又露出來的區域（disocclusion），這些地方加快換新。</li>
+<li>第二個輸出 <code>HistoryBuffers2</code>（R16）存每個像素的「穩定度」，Bloom 的預濾會乘上它（推測用來壓住閃爍的亮點）。</li>
+</ul>
+<div class="note">舊文件把 7378 的 R16 圖推測成「角色遮罩」；這次對照反組譯，它只是<b>深度的複製</b>（給下一幀的 TAA 用），畫面上看起來像角色剪影是因為角色離鏡頭最近。</div>
+
+<h2 id="post">9. Bloom 與合成：0.35 ms</h2>
+<div class="grid3">
+<figure class=""><img src="img/prefilter.jpg" loading="lazy" alt="Bloom 預濾（1344×756，亮度 ×6 顯示）"><figcaption>Bloom 預濾（1344×756，亮度 ×6 顯示）</figcaption></figure>
+<figure class=""><img src="img/bloom_up.jpg" loading="lazy" alt="Bloom 升採樣到 672×376 就停（亮度 ×6）"><figcaption>Bloom 升採樣到 672×376 就停（亮度 ×6）</figcaption></figure>
+<figure class=""><img src="img/final.jpg" loading="lazy" alt="合成後的最終畫面"><figcaption>合成後的最終畫面</figcaption></figure>
+</div>
+<p>這段寫得很省：</p>
+<ul>
+<li>Bloom 從半尺寸開始，降到 84×47 再升回 <b>672×376 就停</b>，合成時直接加上 1344 的預濾層補細節。8 個 draw 只要 0.21 ms。</li>
+<li>調色 LUT（1024×32）每幀只烘一次（0.015 ms），合成用<b>一個 uber pass</b> 做完「縮回 1080p＋Bloom＋暗角＋LogC＋內建 LUT＋美術 LUT」，0.15 ms。</li>
+<li>UI 只有 2 個 draw；其中一個是蓋兩層全螢幕的圖（<code>Img_Squarex4</code>），0.08 ms。</li>
+</ul>
+
+<h2 id="cpu">10. CPU 端：SRP Batcher 讓 draw 很便宜</h2>
+<p>整幀 7,623 次 API 呼叫、1084 個 draw，平均每個 draw <b>7.0 次</b>。</p>
+<svg class="chart" viewBox="0 0 1000 368" role="img" aria-label="長條圖">
+<line x1="300.0" y1="0" x2="300.0" y2="344" class="grid"/>
+<text x="300.0" y="360" class="axis" text-anchor="middle">0</text>
+<line x1="452.5" y1="0" x2="452.5" y2="344" class="grid"/>
+<text x="452.5" y="360" class="axis" text-anchor="middle">238</text>
+<line x1="605.0" y1="0" x2="605.0" y2="344" class="grid"/>
+<text x="605.0" y="360" class="axis" text-anchor="middle">476</text>
+<line x1="757.5" y1="0" x2="757.5" y2="344" class="grid"/>
+<text x="757.5" y="360" class="axis" text-anchor="middle">715</text>
+<line x1="910.0" y1="0" x2="910.0" y2="344" class="grid"/>
+<text x="910.0" y="360" class="axis" text-anchor="middle">953</text>
+<g class="row" data-tip="ID3D11DeviceContext1::VSSetConstantBuffers1：953 次"><rect x="0" y="2" width="1000" height="26" class="hit"/><text x="292" y="19.0" class="lab" text-anchor="end">VSSetConstantBuffers1（帶 offset）</text><path d="M300,7 h606.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-606.0 z" class="bar hl"/><text x="916.0" y="19.0" class="val">953</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::DrawIndexedInstanced：953 次"><rect x="0" y="28" width="1000" height="26" class="hit"/><text x="292" y="45.0" class="lab" text-anchor="end">DrawIndexedInstanced</text><path d="M300,33 h606.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-606.0 z" class="bar"/><text x="916.0" y="45.0" class="val">953</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::PSSetShaderResources：798 次"><rect x="0" y="54" width="1000" height="26" class="hit"/><text x="292" y="71.0" class="lab" text-anchor="end">PSSetShaderResources（貼圖）</text><path d="M300,59 h506.8 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-506.8 z" class="bar"/><text x="816.8" y="71.0" class="val">798</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::VSSetConstantBuffers：747 次"><rect x="0" y="80" width="1000" height="26" class="hit"/><text x="292" y="97.0" class="lab" text-anchor="end">VSSetConstantBuffers</text><path d="M300,85 h474.1 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-474.1 z" class="bar"/><text x="784.1" y="97.0" class="val">747</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::IASetVertexBuffers：628 次"><rect x="0" y="106" width="1000" height="26" class="hit"/><text x="292" y="123.0" class="lab" text-anchor="end">IASetVertexBuffers</text><path d="M300,111 h398.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-398.0 z" class="bar"/><text x="708.0" y="123.0" class="val">628</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::IASetIndexBuffer：628 次"><rect x="0" y="132" width="1000" height="26" class="hit"/><text x="292" y="149.0" class="lab" text-anchor="end">IASetIndexBuffer</text><path d="M300,137 h398.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-398.0 z" class="bar"/><text x="708.0" y="149.0" class="val">628</text></g>
+<g class="row" data-tip="ID3D11DeviceContext1::PSSetConstantBuffers1：519 次"><rect x="0" y="158" width="1000" height="26" class="hit"/><text x="292" y="175.0" class="lab" text-anchor="end">PSSetConstantBuffers1（帶 offset）</text><path d="M300,163 h328.2 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-328.2 z" class="bar hl"/><text x="638.2" y="175.0" class="val">519</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::PSSetConstantBuffers：393 次"><rect x="0" y="184" width="1000" height="26" class="hit"/><text x="292" y="201.0" class="lab" text-anchor="end">PSSetConstantBuffers</text><path d="M300,189 h247.6 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-247.6 z" class="bar"/><text x="557.6" y="201.0" class="val">393</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::Map：376 次"><rect x="0" y="210" width="1000" height="26" class="hit"/><text x="292" y="227.0" class="lab" text-anchor="end">Map（上傳常數）</text><path d="M300,215 h236.7 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-236.7 z" class="bar"/><text x="546.7" y="227.0" class="val">376</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::IASetInputLayout：203 次"><rect x="0" y="236" width="1000" height="26" class="hit"/><text x="292" y="253.0" class="lab" text-anchor="end">IASetInputLayout</text><path d="M300,241 h125.9 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-125.9 z" class="bar"/><text x="435.9" y="253.0" class="val">203</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::PSSetSamplers：202 次"><rect x="0" y="262" width="1000" height="26" class="hit"/><text x="292" y="279.0" class="lab" text-anchor="end">PSSetSamplers</text><path d="M300,267 h125.3 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-125.3 z" class="bar"/><text x="435.3" y="279.0" class="val">202</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::DrawIndexed：130 次"><rect x="0" y="288" width="1000" height="26" class="hit"/><text x="292" y="305.0" class="lab" text-anchor="end">DrawIndexed</text><path d="M300,293 h79.2 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-79.2 z" class="bar"/><text x="389.2" y="305.0" class="val">130</text></g>
+<g class="row" data-tip="ID3D11DeviceContext::PSSetShader：86 次"><rect x="0" y="314" width="1000" height="26" class="hit"/><text x="292" y="331.0" class="lab" text-anchor="end">PSSetShader（換 shader）</text><path d="M300,319 h51.0 a4,4 0 0 1 4,4 v12 a4,4 0 0 1 -4,4 h-51.0 z" class="bar"/><text x="361.0" y="331.0" class="val">86</text></g>
+</svg>
+<table>
+<tr><th>觀察</th><th>意義</th></tr>
+<tr><td><code>VSSetConstantBuffers1</code> 953 次、<code>Map</code> 只有 376 次</td><td>這是 <b>SRP Batcher</b> 的特徵：所有物件常數放在一個大緩衝，draw 之間只換 offset，不用每個 draw 重新上傳</td></tr>
+<tr><td>換 shader 只有 86 次</td><td>材質種類收斂得好（場景 384 個 draw 共用一個 PS）</td></tr>
+<tr><td><code>PSSetShaderResources</code> 798 次</td><td>換貼圖組是主要的狀態切換；場景沒做貼圖合併</td></tr>
+<tr><td>沒有真正的 instancing（DrawIndexedInstanced 的 instance 數都是 1）</td><td>重複的建築零件、管線可以改 GPU Instancing 或 BatchRendererGroup</td></tr>
+</table>
+<p>和巫師3（DX11 轉 DX12 的轉譯層，每 draw 約 2.7 次 CBV＋1 次 descriptor 複製）相比，這裡的 CPU 送指令成本低很多。這一幀的瓶頸在 <b>GPU</b>（像素量），不在 draw 數。</p>
+
+<h2 id="mem">11. 記憶體</h2>
+<div class="tiles">
+<div class="tile"><b>451 MB</b><span>32 張 RT（多半是 2688×1512 的 HDR 緩衝）</span></div>
+<div class="tile"><b>565 MB</b><span>333 張素材貼圖（BC1／BC3／BC7 壓縮）</span></div>
+<div class="tile"><b>18 MB</b><span>713 個 buffer（網格、常數）</span></div>
+</div>
+<table><tr><th>最大的 RT</th><th>尺寸</th><th>格式</th><th class="num">大小</th></tr><tr><td>TempBuffer 37 2688x1512</td><td>2688×1512 ×2 MSAA</td><td>R16G16B16A16</td><td class="num">62.0 MB</td></tr><tr><td>TempBuffer 39 2688x1512</td><td>2688×1512 ×2 MSAA</td><td>D32S8</td><td class="num">62.0 MB</td></tr><tr><td>_MainLightShadowmap</td><td>4096×4096</td><td>R16</td><td class="num">32.0 MB</td></tr><tr><td>TempBuffer 17 2688x1512</td><td>2688×1512</td><td>D32S8</td><td class="num">31.0 MB</td></tr><tr><td>HistoryBuffers0</td><td>2688×1512</td><td>R16G16B16A16</td><td class="num">31.0 MB</td></tr><tr><td>RenderTexture-2D-2688x1512</td><td>2688×1512</td><td>R16G16B16A16</td><td class="num">31.0 MB</td></tr><tr><td>TempBuffer 38 2688x1512</td><td>2688×1512 ×2 MSAA</td><td>R8G8B8A8</td><td class="num">31.0 MB</td></tr><tr><td>HistoryBuffers1</td><td>2688×1512</td><td>R16G16B16A16</td><td class="num">31.0 MB</td></tr><tr><td>TempBuffer 42 2688x1512</td><td>2688×1512</td><td>R16G16B16A16</td><td class="num">31.0 MB</td></tr></table>
+<p>RT 因為 1.4 倍＋MSAA 吃掉 451 MB；降回 1.0 倍、關 MSAA 後約剩 1/4。素材貼圖：2 張 4096² BC7 lightmap 各 21 MB；場景貼圖多為 2048² BC7（每張 5.3 MB），法線用 BC7 而不是 BC5（大小相同，PC 上無差別）。</p>
+
+<h2 id="opt">12. 優化建議（依效益排序）</h2>
+<table>
+<tr><th>#</th><th>做法</th><th>依據</th><th class="num">估計省下</th></tr>
+<tr><td>1</td><td>Render Scale 1.4 → 1.0（或交給升頻）</td><td>每像素工作 ×1.96</td><td class="num hot">5～7 ms</td></tr>
+<tr><td>2</td><td>關 MSAA、只留 TAA</td><td>6 次 Resolve＋複製＋AO 合成回 MSAA，共 1.3 ms；MSAA 顏色＋深度 124 MB</td><td class="num">0.8～1.5 ms</td></tr>
+<tr><td>3</td><td>遮擋剔除（烘 Occlusion Culling，或 GPU 遮擋剔除）</td><td>282 個場景 draw 完全被擋住，1.75 ms＋同數量的 CPU 提交</td><td class="num">1～1.7 ms</td></tr>
+<tr><td>4</td><td>GTAO：讀半解析度深度、8×8 群組、少一個方向</td><td>單一 dispatch 2.03 ms</td><td class="num">1 ms 左右</td></tr>
+<tr><td>5</td><td>陰影：Distance Shadowmask → Shadowmask；縮短第 3 層距離或改 3 層；小物件不投影</td><td>第 3 層 232 個 draw、1.76 ms；82 個陰影 draw 白畫</td><td class="num">1～2 ms</td></tr>
+<tr><td>6</td><td>聚光燈陰影改成有變動才更新</td><td>512² 卻要 0.46 ms</td><td class="num">0.3～0.4 ms</td></tr>
+<tr><td>7</td><td>重複的背景零件改 instancing、遠景合併網格</td><td>330 個場景 draw 不到 300 三角形；quad overdraw 熱點在遠景</td><td class="num">CPU 為主</td></tr>
+</table>
+<div class="note take">前 5 項合計估計可從約 20 ms 降到 10 ms 以內（重播計時，實際遊戲時會更低）。其中 1、2 只是改設定，不用動美術資源。</div>
+
+<h2 id="learn">13. 值得借鏡的做法</h2>
+<table>
+<tr><th>做法</th><th>好在哪</th></tr>
+<tr><td>主 pass 用 MRT 同時寫顏色和法線</td><td>不用另跑 DepthNormals prepass，GTAO 直接拿來用</td></tr>
+<tr><td>靜態場景用 lightmap＋反射探針，只有角色吃即時光</td><td>場景 shader 一個 PS 打天下（384 個 draw），換 shader 極少</td></tr>
+<tr><td>SRP Batcher</td><td>1084 個 draw，CPU 提交仍然便宜</td></tr>
+<tr><td>天空最後畫</td><td>被擋住的像素全部跳過</td></tr>
+<tr><td>Bloom 半尺寸起跳、只升到 1/4</td><td>8 個 draw、0.2 ms，還保留小光點的銳利度</td></tr>
+<tr><td>LUT 先烘、後處理一個 uber pass</td><td>合成只要 0.15 ms</td></tr>
+<tr><td>TAA 不用 motion vector，用深度重投影＋上一幀深度判斷遮擋</td><td>省掉 motion vector pass；代價是角色自身動作的鬼影要靠 variance clipping 壓</td></tr>
+<tr><td>下雨效果寫在通用場景 shader（<code>rain_normal</code>、<code>rain_mask</code>）</td><td>不另外疊一層貼花或粒子</td></tr>
+<tr><td>植被用 Lux URP 的風場（事件 24 畫 128² 的風貼圖）</td><td>現成插件，每幀只花 0.02 ms</td></tr>
+<tr><td>卡通角色：PBR＋Ramp、臉 SDF、平滑法線描邊</td><td>見 <code>docs/girl_rdc_toon_bloom.md</code></td></tr>
+</table>
+
+<h2 id="super1">14. 對 Super1 的啟示</h2>
+<table>
+<tr><th>這一幀看到的</th><th>Super1 可以做的</th></tr>
+<tr><td>超取樣＋MSAA＋TAA 疊在一起，像素成本 ×2 以上</td><td>抗鋸齒只選一種（TAA 或 MSAA），Render Scale 當畫質選項，預設 1.0 以下</td></tr>
+<tr><td>一半的場景 draw 被擋住還是送出去</td><td>有大面積遮擋（牆、屋頂、地形）的關卡要烘 Occlusion Culling，用 RenderDoc 的 SamplesPassed 驗證</td></tr>
+<tr><td>Distance Shadowmask 讓靜態物件每幀畫陰影</td><td>靜態場景用 Shadowmask 模式或完全烘焙，即時陰影只留角色</td></tr>
+<tr><td>GTAO 單一 dispatch 2 ms</td><td>URP SSAO 也要量；手機版考慮關掉或用烘焙 AO</td></tr>
+<tr><td>MSAA 和螢幕空間效果混用，多出 6 次 Resolve</td><td>用了 SSAO／深度貼圖就別開 MSAA</td></tr>
+<tr><td>SRP Batcher＋少量 shader</td><td>確認自訂 shader 都相容 SRP Batcher（Frame Debugger 看 "SRP Batch"）</td></tr>
+</table>
+
+<h2>附錄：資料來源</h2>
+<table>
+<tr><td>抓幀</td><td><code>D:\unity\3D\Perf\RenderDoc\girl.rdc</code></td></tr>
+<tr><td>量測資料</td><td><code>girl\data\</code>：perf.json（每事件 GPU 時間與計數器）、passes.json、extract.json（GTAO 綁定、陰影 viewport）、api.json、overdraw.json</td></tr>
+<tr><td>Shader 反組譯</td><td><code>renderdoc-mcp-export\girl\dump\shaders\</code>；GTAO 在 <code>girl\data\cs_*.txt</code></td></tr>
+<tr><td>卡通渲染細節</td><td><code>docs\girl_rdc_toon_bloom.md</code></td></tr>
+</table>
+</main>
+<div id="tip"></div>
+<script>
+const tip=document.getElementById('tip');
+document.querySelectorAll('.chart .row').forEach(g=>{
+  g.addEventListener('mousemove',e=>{const t=g.dataset.tip; if(!t) return; tip.textContent=t; tip.style.opacity=1; tip.style.left=(e.clientX+14)+'px'; tip.style.top=(e.clientY+14)+'px';});
+  g.addEventListener('mouseleave',()=>tip.style.opacity=0);
+});
+</script>
+</body></html>

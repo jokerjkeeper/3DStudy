@@ -1,0 +1,861 @@
+Shader hash 934c9905-6797820b-a446beed-1be14f6f
+
+cs_5_0
+      dcl_globalFlags refactoringAllowed
+      dcl_constantbuffer cb0[1398], immediateIndexed
+      dcl_sampler s0, mode_default
+      dcl_resource_texture2d (float,float,float,float) t0
+      dcl_resource_texture2d (float,float,float,float) t1
+      dcl_uav_typed_texture2d (float,float,float,float) u0
+      dcl_input vThreadID.xy
+      dcl_temps 17
+      dcl_thread_group 32, 32, 1
+   0: imul null, r0.x, cb0[1395].z, cb0[1395].z
+   1: udiv null, r0.x, cb0[1395].y, r0.x
+   2: udiv r0.x, r1.x, r0.x, cb0[1395].z
+   3: mov r1.y, r0.x
+   4: imad r0.xy, vThreadID.xyxx, cb0[1395].zzzz, r1.xyxx
+   5: itof r0.xy, r0.xyxx
+   6: add r0.xy, r0.xyxx, l(0.500000, 0.500000, 0.000000, 0.000000)
+   7: mul r1.xy, r0.xyxx, cb0[1397].zwzz
+   8: sample_l(texture2d)(float,float,float,float) r2.w, r1.xyxx, t1.yzwx, s0, l(0)
+   9: eq r0.z, r2.w, l(0)
+  10: if_nz r0.z
+  11:   store_uav_typed u0.xyzw, vThreadID.xyyy, l(1.000000, 0.000000, 0.000000, 0.000000)
+  12:   ret
+  13: endif
+  14: mad r0.z, cb0[1298].z, r2.w, cb0[1298].w
+  15: div r0.z, l(1.000000, 1.000000, 1.000000, 1.000000), r0.z
+  16: mul r0.zw, r0.zzzz, l(0.000000, 0.000000, 0.999990, 1.999980)
+  17: sample_l(texture2d)(float,float,float,float) r1.yw, r1.xyxx, t0.zxwy, s0, l(0)
+  18: mad r1.yw, r1.yyyw, l(0.000000, 2.000000, 0.000000, 2.000000), l(0.000000, -1.000000, 0.000000, -1.000000)
+  19: add r3.x, -abs(r1.y), l(1.000000)
+  20: add r3.z, -abs(r1.w), r3.x
+  21: max r3.w, -r3.z, l(0)
+  22: ge r4.xy, r1.ywyy, l(0, 0, 0, 0)
+  23: movc r4.xy, r4.xyxx, -r3.wwww, r3.wwww
+  24: add r3.xy, r1.ywyy, r4.xyxx
+  25: dp3 r1.y, r3.xyzx, r3.xyzx
+  26: rsq r1.y, r1.y
+  27: mul r3.xyz, r1.yyyy, r3.xyzx
+  28: dp3 r1.y, r3.xyzx, r3.xyzx
+  29: max r1.y, r1.y, l(0.000000)
+  30: rsq r1.y, r1.y
+  31: mul r3.xyz, r1.yyyy, r3.xyzx
+  32: mul r4.xyz, r3.yyyy, cb0[1338].xyzx
+  33: mad r3.xyw, cb0[1337].xyxz, r3.xxxx, r4.xyxz
+  34: mad r3.xyz, cb0[1339].xyzx, r3.zzzz, r3.xywx
+  35: dp3 r1.y, r3.xyzx, r3.xyzx
+  36: rsq r1.y, r1.y
+  37: mul r3.xyz, r1.yyyy, r3.xyzx
+  38: mov r4.xy, vThreadID.xyxx
+  39: mov r4.z, l(32)
+  40: mov r1.y, l(0)
+  41: loop
+  42:   uge r1.w, l(0), r4.z
+  43:   breakc_nz r1.w
+  44:   and r5.xy, r4.zzzz, r4.xyxx
+  45:   umin r5.xy, r5.xyxx, l(1, 1, 0, 0)
+  46:   imul null, r1.w, r4.z, r4.z
+  47:   imul null, r3.w, r5.x, l(3)
+  48:   xor r3.w, r5.y, r3.w
+  49:   imad r1.y, r1.w, r3.w, r1.y
+  50:   ieq r1.w, r5.x, l(1)
+  51:   iadd r5.xz, -r4.yyxy, l(63, 0, 63, 0)
+  52:   movc r5.xz, r1.wwww, r5.xxzx, r4.yyxy
+  53:   movc r4.xy, r5.yyyy, r4.xyxx, r5.xzxx
+  54:   ushr r4.z, r4.z, l(1)
+  55: endloop
+  56: iadd r1.y, r1.y, l(5472)
+  57: utof r1.y, r1.y
+  58: mad r4.xyzw, r1.yyyy, l(0.569840, 0.569840, 0.754878, 0.569840), l(0.500000, 0.500000, 0.500000, 0.500000)
+  59: frc r4.xyzw, r4.xyzw
+  60: mad r1.z, -r0.y, cb0[1397].w, l(1.000000)
+  61: mad r1.xy, r1.xzxx, l(2.000000, 2.000000, 0.000000, 0.000000), l(-1.000000, -1.000000, 0.000000, 0.000000)
+  62: mul r1.xy, r0.zzzz, r1.xyxx
+  63: rcp r5.x, cb0[1333].x
+  64: rcp r5.y, cb0[1334].y
+  65: mul r1.xy, r1.xyxx, r5.xyxx
+  66: mov r1.z, -r0.z
+  67: dp3 r0.z, -r1.xyzx, -r1.xyzx
+  68: rsq r0.z, r0.z
+  69: mul r6.xyz, r0.zzzz, -r1.xyzx
+  70: mul r0.z, cb0[1395].w, cb0[1396].y
+  71: mad r1.w, -cb0[1395].w, cb0[1396].y, cb0[1395].w
+  72: rcp r0.z, r0.z
+  73: mad r1.w, -r1.w, -r0.z, l(1.000000)
+  74: mul r3.w, -cb0[1334].y, cb0[1397].y
+  75: div r0.w, r3.w, r0.w
+  76: mul r3.w, r0.w, cb0[1395].w
+  77: mad r0.w, -cb0[1395].w, r0.w, l(10.000000)
+  78: mul_sat r0.w, r0.w, l(0.005000)
+  79: div r5.z, l(1.300000), r3.w
+  80: mul r5.w, r4.z, l(0.785398)
+  81: sincos r7.x, r8.x, r5.w
+  82: mov r8.y, r7.x
+  83: mul r7.xyzw, r3.wwww, r8.xyxy
+  84: dp2 r5.w, r8.xyxx, r6.xyxx
+  85: mov r8.z, l(0)
+  86: mad r8.xyz, -r5.wwww, r6.xyzx, r8.xyzx
+  87: mul r9.xyz, r6.yzxy, r8.zxyz
+  88: mad r9.xyz, r8.yzxy, r6.zxyz, -r9.xyzx
+  89: dp3 r5.w, r9.xyzx, r9.xyzx
+  90: rsq r5.w, r5.w
+  91: mul r9.xyz, r5.wwww, r9.xyzx
+  92: dp3 r5.w, r3.xyzx, r9.xyzx
+  93: mad r9.xyz, -r9.xyzx, r5.wwww, r3.xyzx
+  94: dp3 r5.w, r8.xyzx, r9.xyzx
+  95: lt r6.w, l(0), r5.w
+  96: lt r5.w, r5.w, l(0)
+  97: iadd r5.w, -r6.w, r5.w
+  98: itof r5.w, r5.w
+  99: dp3 r6.w, r9.xyzx, r9.xyzx
+ 100: sqrt r6.w, r6.w
+ 101: dp3 r8.x, r9.xyzx, r6.xyzx
+ 102: div_sat r8.x, r8.x, r6.w
+ 103: add r8.y, -r8.x, l(1.000000)
+ 104: sqrt r8.y, r8.y
+ 105: mad r8.z, r8.x, l(-0.018729), l(0.074261)
+ 106: mad r8.z, r8.z, r8.x, l(-0.212114)
+ 107: mad r8.z, r8.z, r8.x, l(1.570729)
+ 108: mul r8.y, r8.y, r8.z
+ 109: mul r8.z, r5.w, r8.y
+ 110: mad r9.xy, r5.wwww, r8.yyyy, l(1.570796, -1.570796, 0.000000, 0.000000)
+ 111: sincos null, r9.xy, r9.xyxx
+ 112: frc r8.w, r4.w
+ 113: mul r8.w, r8.w, l(0.333333)
+ 114: log r8.w, r8.w
+ 115: mul r8.w, r8.w, cb0[1396].x
+ 116: exp r8.w, r8.w
+ 117: add r8.w, r5.z, r8.w
+ 118: mul r9.zw, r7.zzzw, r8.wwww
+ 119: round_ne r9.zw, r9.zzzw
+ 120: mul r9.zw, r9.zzzw, cb0[1397].zzzw
+ 121: mad r10.xy, r0.xyxx, cb0[1397].zwzz, r9.zwzz
+ 122: sample_l(texture2d)(float,float,float,float) r8.w, r10.xyxx, t1.yzwx, s0, l(0)
+ 123: mad r8.w, cb0[1298].z, r8.w, cb0[1298].w
+ 124: div r8.w, l(1.000000, 1.000000, 1.000000, 1.000000), r8.w
+ 125: add r10.z, -r10.y, l(1.000000)
+ 126: mad r10.xy, r10.xzxx, l(2.000000, 2.000000, 0.000000, 0.000000), l(-1.000000, -1.000000, 0.000000, 0.000000)
+ 127: mul r10.xy, r8.wwww, r10.xyxx
+ 128: mul r10.xy, r5.xyxx, r10.xyxx
+ 129: mov r10.z, -r8.w
+ 130: mad r11.xy, r0.xyxx, cb0[1397].zwzz, -r9.zwzz
+ 131: sample_l(texture2d)(float,float,float,float) r8.w, r11.xyxx, t1.yzwx, s0, l(0)
+ 132: mad r8.w, cb0[1298].z, r8.w, cb0[1298].w
+ 133: div r8.w, l(1.000000, 1.000000, 1.000000, 1.000000), r8.w
+ 134: add r11.z, -r11.y, l(1.000000)
+ 135: mad r9.zw, r11.xxxz, l(0.000000, 0.000000, 2.000000, 2.000000), l(0.000000, 0.000000, -1.000000, -1.000000)
+ 136: mul r9.zw, r8.wwww, r9.zzzw
+ 137: mul r11.xy, r5.xyxx, r9.zwzz
+ 138: mov r11.z, -r8.w
+ 139: add r10.xyz, -r1.xyzx, r10.xyzx
+ 140: add r11.xyz, -r1.xyzx, r11.xyzx
+ 141: dp3 r8.w, r10.xyzx, r10.xyzx
+ 142: sqrt r8.w, r8.w
+ 143: dp3 r9.z, r11.xyzx, r11.xyzx
+ 144: sqrt r9.z, r9.z
+ 145: div r10.xyz, r10.xyzx, r8.wwww
+ 146: div r11.xyz, r11.xyzx, r9.zzzz
+ 147: mad_sat r8.w, r8.w, -r0.z, r1.w
+ 148: mad_sat r9.z, r9.z, -r0.z, r1.w
+ 149: dp3 r9.w, r10.xyzx, r6.xyzx
+ 150: dp3 r10.x, r11.xyzx, r6.xyzx
+ 151: add r9.w, -r9.x, r9.w
+ 152: mad r8.w, r8.w, r9.w, r9.x
+ 153: add r9.w, -r9.y, r10.x
+ 154: mad r9.z, r9.z, r9.w, r9.y
+ 155: max r8.w, r8.w, r9.x
+ 156: max r9.z, r9.z, r9.y
+ 157: add r10.xyzw, r4.wwzw, l(1.854102, 3.708204, 1.000000, 0.618034)
+ 158: frc r10.xyw, r10.xyxw
+ 159: add r11.xyz, r10.xyyx, l(1.000000, 2.000000, 1.000000, 0.000000)
+ 160: mul r11.xyz, r11.xyzx, l(0.333333, 0.333333, 0.333333, 0.000000)
+ 161: log r11.xyz, r11.xyzx
+ 162: mul r11.xyz, r11.xyzx, cb0[1396].xxxx
+ 163: exp r11.xyz, r11.xyzx
+ 164: add r11.xyz, r5.zzzz, r11.xyzx
+ 165: mul r7.xyzw, r7.xyzw, r11.xxyy
+ 166: round_ne r7.xyzw, r7.xyzw
+ 167: mul r7.xyzw, r7.xyzw, cb0[1397].zwzw
+ 168: mad r12.xyzw, r0.xyxy, cb0[1397].zwzw, r7.xyzw
+ 169: sample_l(texture2d)(float,float,float,float) r9.w, r12.xyxx, t1.yzwx, s0, l(0)
+ 170: mad r9.w, cb0[1298].z, r9.w, cb0[1298].w
+ 171: div r9.w, l(1.000000, 1.000000, 1.000000, 1.000000), r9.w
+ 172: mad r13.xyzw, r12.xyzw, l(1.000000, -1.000000, 1.000000, -1.000000), l(0.000000, 1.000000, 0.000000, 1.000000)
+ 173: mad r13.xyzw, r13.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 174: mul r11.xy, r9.wwww, r13.xyxx
+ 175: mul r14.xy, r5.xyxx, r11.xyxx
+ 176: mov r14.z, -r9.w
+ 177: mad r7.xyzw, r0.xyxy, cb0[1397].zwzw, -r7.xyzw
+ 178: sample_l(texture2d)(float,float,float,float) r9.w, r7.xyxx, t1.yzwx, s0, l(0)
+ 179: mad r9.w, cb0[1298].z, r9.w, cb0[1298].w
+ 180: div r9.w, l(1.000000, 1.000000, 1.000000, 1.000000), r9.w
+ 181: mad r15.xyzw, r7.xyzw, l(1.000000, -1.000000, 1.000000, -1.000000), l(0.000000, 1.000000, 0.000000, 1.000000)
+ 182: mad r15.xyzw, r15.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 183: mul r7.xy, r9.wwww, r15.xyxx
+ 184: mul r16.xy, r5.xyxx, r7.xyxx
+ 185: mov r16.z, -r9.w
+ 186: add r11.xyw, -r1.xyxz, r14.xyxz
+ 187: add r14.xyz, -r1.xyzx, r16.xyzx
+ 188: dp3 r7.x, r11.xywx, r11.xywx
+ 189: dp3 r7.y, r14.xyzx, r14.xyzx
+ 190: sqrt r7.xy, r7.xyxx
+ 191: div r11.xyw, r11.xyxw, r7.xxxx
+ 192: div r14.xyz, r14.xyzx, r7.yyyy
+ 193: mad_sat r7.x, r7.x, -r0.z, r1.w
+ 194: mad_sat r7.y, r7.y, -r0.z, r1.w
+ 195: dp3 r9.w, r11.xywx, r6.xyzx
+ 196: dp3 r10.y, r14.xyzx, r6.xyzx
+ 197: add r9.w, -r9.x, r9.w
+ 198: mad r7.x, r7.x, r9.w, r9.x
+ 199: add r9.w, -r9.y, r10.y
+ 200: mad r7.y, r7.y, r9.w, r9.y
+ 201: max r7.x, r7.x, r8.w
+ 202: max r7.y, r7.y, r9.z
+ 203: sample_l(texture2d)(float,float,float,float) r8.w, r12.zwzz, t1.yzwx, s0, l(0)
+ 204: mad r8.w, cb0[1298].z, r8.w, cb0[1298].w
+ 205: div r8.w, l(1.000000, 1.000000, 1.000000, 1.000000), r8.w
+ 206: mul r9.zw, r8.wwww, r13.zzzw
+ 207: mul r12.xy, r5.xyxx, r9.zwzz
+ 208: mov r12.z, -r8.w
+ 209: sample_l(texture2d)(float,float,float,float) r7.z, r7.zwzz, t1.yzxw, s0, l(0)
+ 210: mad r7.z, cb0[1298].z, r7.z, cb0[1298].w
+ 211: div r7.z, l(1.000000, 1.000000, 1.000000, 1.000000), r7.z
+ 212: mul r9.zw, r7.zzzz, r15.zzzw
+ 213: mul r13.xy, r5.xyxx, r9.zwzz
+ 214: mov r13.z, -r7.z
+ 215: add r11.xyw, -r1.xyxz, r12.xyxz
+ 216: add r12.xyz, -r1.xyzx, r13.xyzx
+ 217: dp3 r7.z, r11.xywx, r11.xywx
+ 218: dp3 r7.w, r12.xyzx, r12.xyzx
+ 219: sqrt r7.zw, r7.zzzw
+ 220: div r11.xyw, r11.xyxw, r7.zzzz
+ 221: div r12.xyz, r12.xyzx, r7.wwww
+ 222: mad_sat r7.z, r7.z, -r0.z, r1.w
+ 223: mad_sat r7.w, r7.w, -r0.z, r1.w
+ 224: dp3 r8.w, r11.xywx, r6.xyzx
+ 225: dp3 r9.z, r12.xyzx, r6.xyzx
+ 226: add r8.w, -r9.x, r8.w
+ 227: mad r7.z, r7.z, r8.w, r9.x
+ 228: add r8.w, -r9.y, r9.z
+ 229: mad r7.w, r7.w, r8.w, r9.y
+ 230: max r7.xy, r7.zwzz, r7.xyxx
+ 231: add r7.z, -abs(r7.x), l(1.000000)
+ 232: sqrt r7.z, r7.z
+ 233: mad r7.w, abs(r7.x), l(-0.018729), l(0.074261)
+ 234: mad r7.w, r7.w, abs(r7.x), l(-0.212114)
+ 235: mad r7.w, r7.w, abs(r7.x), l(1.570729)
+ 236: mul r8.w, r7.z, r7.w
+ 237: mad r8.w, r8.w, l(-2.000000), l(3.141593)
+ 238: lt r7.x, r7.x, -r7.x
+ 239: and r7.x, r7.x, r8.w
+ 240: mad r7.x, r7.w, r7.z, r7.x
+ 241: add r7.z, -abs(r7.y), l(1.000000)
+ 242: sqrt r7.z, r7.z
+ 243: mad r7.w, abs(r7.y), l(-0.018729), l(0.074261)
+ 244: mad r7.w, r7.w, abs(r7.y), l(-0.212114)
+ 245: mad r7.w, r7.w, abs(r7.y), l(1.570729)
+ 246: mul r8.w, r7.z, r7.w
+ 247: mad r8.w, r8.w, l(-2.000000), l(3.141593)
+ 248: lt r7.y, r7.y, -r7.y
+ 249: and r7.y, r7.y, r8.w
+ 250: mad r7.y, r7.w, r7.z, r7.y
+ 251: mad r7.x, -r5.w, r8.y, r7.x
+ 252: max r7.x, r7.x, l(-1.570796)
+ 253: min r7.x, r7.x, l(1.570796)
+ 254: mad r7.x, r5.w, r8.y, r7.x
+ 255: mad r7.y, -r5.w, r8.y, -r7.y
+ 256: max r7.y, r7.y, l(-1.570796)
+ 257: min r7.y, r7.y, l(1.570796)
+ 258: mad r7.y, r5.w, r8.y, r7.y
+ 259: add r7.xy, r7.xyxx, r7.xyxx
+ 260: sincos r7.z, null, r8.z
+ 261: mad r7.w, r7.x, r7.z, r8.x
+ 262: mad r7.x, -r5.w, r8.y, r7.x
+ 263: sincos null, r7.x, r7.x
+ 264: add r7.x, -r7.x, r7.w
+ 265: mad r7.z, r7.y, r7.z, r8.x
+ 266: mad r5.w, -r5.w, r8.y, r7.y
+ 267: sincos null, r5.w, r5.w
+ 268: add r5.w, -r5.w, r7.z
+ 269: mul r5.w, r5.w, l(0.250000)
+ 270: mad r5.w, r7.x, l(0.250000), r5.w
+ 271: mad r0.w, r6.w, r5.w, r0.w
+ 272: mul r5.w, r10.z, l(0.785398)
+ 273: sincos r7.x, r8.x, r5.w
+ 274: mov r8.y, r7.x
+ 275: mul r7.xyzw, r3.wwww, r8.xyxy
+ 276: dp2 r5.w, r8.xyxx, r6.xyxx
+ 277: mov r8.z, l(0)
+ 278: mad r8.xyz, -r5.wwww, r6.xyzx, r8.xyzx
+ 279: mul r9.xyz, r6.yzxy, r8.zxyz
+ 280: mad r9.xyz, r8.yzxy, r6.zxyz, -r9.xyzx
+ 281: dp3 r5.w, r9.xyzx, r9.xyzx
+ 282: rsq r5.w, r5.w
+ 283: mul r9.xyz, r5.wwww, r9.xyzx
+ 284: dp3 r5.w, r3.xyzx, r9.xyzx
+ 285: mad r9.xyz, -r9.xyzx, r5.wwww, r3.xyzx
+ 286: dp3 r5.w, r8.xyzx, r9.xyzx
+ 287: lt r6.w, l(0), r5.w
+ 288: lt r5.w, r5.w, l(0)
+ 289: iadd r5.w, -r6.w, r5.w
+ 290: itof r5.w, r5.w
+ 291: dp3 r6.w, r9.xyzx, r9.xyzx
+ 292: sqrt r6.w, r6.w
+ 293: dp3 r8.x, r9.xyzx, r6.xyzx
+ 294: div_sat r8.x, r8.x, r6.w
+ 295: add r8.y, -r8.x, l(1.000000)
+ 296: sqrt r8.y, r8.y
+ 297: mad r8.z, r8.x, l(-0.018729), l(0.074261)
+ 298: mad r8.z, r8.z, r8.x, l(-0.212114)
+ 299: mad r8.z, r8.z, r8.x, l(1.570729)
+ 300: mul r8.y, r8.y, r8.z
+ 301: mul r8.z, r5.w, r8.y
+ 302: mad r9.xy, r5.wwww, r8.yyyy, l(1.570796, -1.570796, 0.000000, 0.000000)
+ 303: sincos null, r9.xy, r9.xyxx
+ 304: mul r9.zw, r10.wwwx, l(0.000000, 0.000000, 0.333333, 0.333333)
+ 305: log r9.zw, r9.zzzw
+ 306: mul r9.zw, r9.zzzw, cb0[1396].xxxx
+ 307: exp r9.zw, r9.zzzw
+ 308: add r9.zw, r5.zzzz, r9.zzzw
+ 309: mul r10.xy, r7.zwzz, r9.zzzz
+ 310: round_ne r10.xy, r10.xyxx
+ 311: mul r10.xy, r10.xyxx, cb0[1397].zwzz
+ 312: mad r12.xy, r0.xyxx, cb0[1397].zwzz, r10.xyxx
+ 313: sample_l(texture2d)(float,float,float,float) r8.w, r12.xyxx, t1.yzwx, s0, l(0)
+ 314: mad r8.w, cb0[1298].z, r8.w, cb0[1298].w
+ 315: div r8.w, l(1.000000, 1.000000, 1.000000, 1.000000), r8.w
+ 316: add r12.z, -r12.y, l(1.000000)
+ 317: mad r10.zw, r12.xxxz, l(0.000000, 0.000000, 2.000000, 2.000000), l(0.000000, 0.000000, -1.000000, -1.000000)
+ 318: mul r10.zw, r8.wwww, r10.zzzw
+ 319: mul r12.xy, r5.xyxx, r10.zwzz
+ 320: mov r12.z, -r8.w
+ 321: mad r10.xy, r0.xyxx, cb0[1397].zwzz, -r10.xyxx
+ 322: sample_l(texture2d)(float,float,float,float) r8.w, r10.xyxx, t1.yzwx, s0, l(0)
+ 323: mad r8.w, cb0[1298].z, r8.w, cb0[1298].w
+ 324: div r8.w, l(1.000000, 1.000000, 1.000000, 1.000000), r8.w
+ 325: add r10.z, -r10.y, l(1.000000)
+ 326: mad r10.xy, r10.xzxx, l(2.000000, 2.000000, 0.000000, 0.000000), l(-1.000000, -1.000000, 0.000000, 0.000000)
+ 327: mul r10.xy, r8.wwww, r10.xyxx
+ 328: mul r10.xy, r5.xyxx, r10.xyxx
+ 329: mov r10.z, -r8.w
+ 330: add r11.xyw, -r1.xyxz, r12.xyxz
+ 331: add r10.xyz, -r1.xyzx, r10.xyzx
+ 332: dp3 r8.w, r11.xywx, r11.xywx
+ 333: sqrt r8.w, r8.w
+ 334: dp3 r9.z, r10.xyzx, r10.xyzx
+ 335: sqrt r9.z, r9.z
+ 336: div r11.xyw, r11.xyxw, r8.wwww
+ 337: div r10.xyz, r10.xyzx, r9.zzzz
+ 338: mad_sat r8.w, r8.w, -r0.z, r1.w
+ 339: mad_sat r9.z, r9.z, -r0.z, r1.w
+ 340: dp3 r10.w, r11.xywx, r6.xyzx
+ 341: dp3 r10.x, r10.xyzx, r6.xyzx
+ 342: add r10.xy, -r9.yxyy, r10.xwxx
+ 343: mad r8.w, r8.w, r10.y, r9.x
+ 344: mad r9.z, r9.z, r10.x, r9.y
+ 345: max r8.w, r8.w, r9.x
+ 346: max r9.z, r9.z, r9.y
+ 347: add r10.xyzw, r4.wwzw, l(2.472136, 4.326238, 2.000000, 1.236068)
+ 348: frc r10.xyw, r10.xyxw
+ 349: add r12.xyzw, r10.xxyy, l(1.000000, 1.000000, 2.000000, 2.000000)
+ 350: mul r12.xyzw, r12.xyzw, l(0.333333, 0.333333, 0.333333, 0.333333)
+ 351: log r12.xyzw, r12.xyzw
+ 352: mul r12.xyzw, r12.xyzw, cb0[1396].xxxx
+ 353: exp r12.xyzw, r12.xyzw
+ 354: add r12.xyzw, r5.zzzz, r12.xyzw
+ 355: mul r7.xyzw, r7.xyzw, r12.xyzw
+ 356: round_ne r7.xyzw, r7.xyzw
+ 357: mul r7.xyzw, r7.xyzw, cb0[1397].zwzw
+ 358: mad r12.xyzw, r0.xyxy, cb0[1397].zwzw, r7.xyzw
+ 359: sample_l(texture2d)(float,float,float,float) r10.x, r12.xyxx, t1.xyzw, s0, l(0)
+ 360: mad r10.x, cb0[1298].z, r10.x, cb0[1298].w
+ 361: div r10.x, l(1.000000, 1.000000, 1.000000, 1.000000), r10.x
+ 362: mad r13.xyzw, r12.xyzw, l(1.000000, -1.000000, 1.000000, -1.000000), l(0.000000, 1.000000, 0.000000, 1.000000)
+ 363: mad r13.xyzw, r13.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 364: mul r11.xy, r10.xxxx, r13.xyxx
+ 365: mul r14.xy, r5.xyxx, r11.xyxx
+ 366: mov r14.z, -r10.x
+ 367: mad r7.xyzw, r0.xyxy, cb0[1397].zwzw, -r7.xyzw
+ 368: sample_l(texture2d)(float,float,float,float) r10.x, r7.xyxx, t1.xyzw, s0, l(0)
+ 369: mad r10.x, cb0[1298].z, r10.x, cb0[1298].w
+ 370: div r10.x, l(1.000000, 1.000000, 1.000000, 1.000000), r10.x
+ 371: mad r15.xyzw, r7.xyzw, l(1.000000, -1.000000, 1.000000, -1.000000), l(0.000000, 1.000000, 0.000000, 1.000000)
+ 372: mad r15.xyzw, r15.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 373: mul r7.xy, r10.xxxx, r15.xyxx
+ 374: mul r16.xy, r5.xyxx, r7.xyxx
+ 375: mov r16.z, -r10.x
+ 376: add r11.xyw, -r1.xyxz, r14.xyxz
+ 377: add r14.xyz, -r1.xyzx, r16.xyzx
+ 378: dp3 r7.x, r11.xywx, r11.xywx
+ 379: dp3 r7.y, r14.xyzx, r14.xyzx
+ 380: sqrt r7.xy, r7.xyxx
+ 381: div r11.xyw, r11.xyxw, r7.xxxx
+ 382: div r14.xyz, r14.xyzx, r7.yyyy
+ 383: mad_sat r7.x, r7.x, -r0.z, r1.w
+ 384: mad_sat r7.y, r7.y, -r0.z, r1.w
+ 385: dp3 r10.x, r11.xywx, r6.xyzx
+ 386: dp3 r10.y, r14.xyzx, r6.xyzx
+ 387: add r10.x, -r9.x, r10.x
+ 388: mad r7.x, r7.x, r10.x, r9.x
+ 389: add r10.x, -r9.y, r10.y
+ 390: mad r7.y, r7.y, r10.x, r9.y
+ 391: max r7.x, r7.x, r8.w
+ 392: max r7.y, r7.y, r9.z
+ 393: sample_l(texture2d)(float,float,float,float) r8.w, r12.zwzz, t1.yzwx, s0, l(0)
+ 394: mad r8.w, cb0[1298].z, r8.w, cb0[1298].w
+ 395: div r8.w, l(1.000000, 1.000000, 1.000000, 1.000000), r8.w
+ 396: mul r10.xy, r8.wwww, r13.zwzz
+ 397: mul r12.xy, r5.xyxx, r10.xyxx
+ 398: mov r12.z, -r8.w
+ 399: sample_l(texture2d)(float,float,float,float) r7.z, r7.zwzz, t1.yzxw, s0, l(0)
+ 400: mad r7.z, cb0[1298].z, r7.z, cb0[1298].w
+ 401: div r7.z, l(1.000000, 1.000000, 1.000000, 1.000000), r7.z
+ 402: mul r10.xy, r7.zzzz, r15.zwzz
+ 403: mul r13.xy, r5.xyxx, r10.xyxx
+ 404: mov r13.z, -r7.z
+ 405: add r11.xyw, -r1.xyxz, r12.xyxz
+ 406: add r12.xyz, -r1.xyzx, r13.xyzx
+ 407: dp3 r7.z, r11.xywx, r11.xywx
+ 408: dp3 r7.w, r12.xyzx, r12.xyzx
+ 409: sqrt r7.zw, r7.zzzw
+ 410: div r11.xyw, r11.xyxw, r7.zzzz
+ 411: div r12.xyz, r12.xyzx, r7.wwww
+ 412: mad_sat r7.z, r7.z, -r0.z, r1.w
+ 413: mad_sat r7.w, r7.w, -r0.z, r1.w
+ 414: dp3 r8.w, r11.xywx, r6.xyzx
+ 415: dp3 r9.z, r12.xyzx, r6.xyzx
+ 416: add r8.w, -r9.x, r8.w
+ 417: mad r7.z, r7.z, r8.w, r9.x
+ 418: add r8.w, -r9.y, r9.z
+ 419: mad r7.w, r7.w, r8.w, r9.y
+ 420: max r7.xy, r7.zwzz, r7.xyxx
+ 421: add r7.z, -abs(r7.x), l(1.000000)
+ 422: sqrt r7.z, r7.z
+ 423: mad r7.w, abs(r7.x), l(-0.018729), l(0.074261)
+ 424: mad r7.w, r7.w, abs(r7.x), l(-0.212114)
+ 425: mad r7.w, r7.w, abs(r7.x), l(1.570729)
+ 426: mul r8.w, r7.z, r7.w
+ 427: mad r8.w, r8.w, l(-2.000000), l(3.141593)
+ 428: lt r7.x, r7.x, -r7.x
+ 429: and r7.x, r7.x, r8.w
+ 430: mad r7.x, r7.w, r7.z, r7.x
+ 431: add r7.z, -abs(r7.y), l(1.000000)
+ 432: sqrt r7.z, r7.z
+ 433: mad r7.w, abs(r7.y), l(-0.018729), l(0.074261)
+ 434: mad r7.w, r7.w, abs(r7.y), l(-0.212114)
+ 435: mad r7.w, r7.w, abs(r7.y), l(1.570729)
+ 436: mul r8.w, r7.z, r7.w
+ 437: mad r8.w, r8.w, l(-2.000000), l(3.141593)
+ 438: lt r7.y, r7.y, -r7.y
+ 439: and r7.y, r7.y, r8.w
+ 440: mad r7.y, r7.w, r7.z, r7.y
+ 441: mad r7.x, -r5.w, r8.y, r7.x
+ 442: max r7.x, r7.x, l(-1.570796)
+ 443: min r7.x, r7.x, l(1.570796)
+ 444: mad r7.x, r5.w, r8.y, r7.x
+ 445: mad r7.y, -r5.w, r8.y, -r7.y
+ 446: max r7.y, r7.y, l(-1.570796)
+ 447: min r7.y, r7.y, l(1.570796)
+ 448: mad r7.y, r5.w, r8.y, r7.y
+ 449: add r7.xy, r7.xyxx, r7.xyxx
+ 450: sincos r7.z, null, r8.z
+ 451: mad r7.w, r7.x, r7.z, r8.x
+ 452: mad r7.x, -r5.w, r8.y, r7.x
+ 453: sincos null, r7.x, r7.x
+ 454: add r7.x, -r7.x, r7.w
+ 455: mad r7.z, r7.y, r7.z, r8.x
+ 456: mad r5.w, -r5.w, r8.y, r7.y
+ 457: sincos null, r5.w, r5.w
+ 458: add r5.w, -r5.w, r7.z
+ 459: mul r5.w, r5.w, l(0.250000)
+ 460: mad r5.w, r7.x, l(0.250000), r5.w
+ 461: mad r0.w, r6.w, r5.w, r0.w
+ 462: mul r5.w, r10.z, l(0.785398)
+ 463: sincos r7.x, r8.x, r5.w
+ 464: mov r8.y, r7.x
+ 465: mul r7.xyzw, r3.wwww, r8.xyxy
+ 466: dp2 r5.w, r8.xyxx, r6.xyxx
+ 467: mov r8.z, l(0)
+ 468: mad r8.xyz, -r5.wwww, r6.xyzx, r8.xyzx
+ 469: mul r9.xyz, r6.yzxy, r8.zxyz
+ 470: mad r9.xyz, r8.yzxy, r6.zxyz, -r9.xyzx
+ 471: dp3 r5.w, r9.xyzx, r9.xyzx
+ 472: rsq r5.w, r5.w
+ 473: mul r9.xyz, r5.wwww, r9.xyzx
+ 474: dp3 r5.w, r3.xyzx, r9.xyzx
+ 475: mad r9.xyz, -r9.xyzx, r5.wwww, r3.xyzx
+ 476: dp3 r5.w, r8.xyzx, r9.xyzx
+ 477: lt r6.w, l(0), r5.w
+ 478: lt r5.w, r5.w, l(0)
+ 479: iadd r5.w, -r6.w, r5.w
+ 480: itof r5.w, r5.w
+ 481: dp3 r6.w, r9.xyzx, r9.xyzx
+ 482: sqrt r6.w, r6.w
+ 483: dp3 r8.x, r9.xyzx, r6.xyzx
+ 484: div_sat r8.x, r8.x, r6.w
+ 485: add r8.y, -r8.x, l(1.000000)
+ 486: sqrt r8.y, r8.y
+ 487: mad r8.z, r8.x, l(-0.018729), l(0.074261)
+ 488: mad r8.z, r8.z, r8.x, l(-0.212114)
+ 489: mad r8.z, r8.z, r8.x, l(1.570729)
+ 490: mul r8.y, r8.y, r8.z
+ 491: mul r8.z, r5.w, r8.y
+ 492: mad r9.xy, r5.wwww, r8.yyyy, l(1.570796, -1.570796, 0.000000, 0.000000)
+ 493: sincos null, r9.xy, r9.xyxx
+ 494: mul r8.w, r10.w, l(0.333333)
+ 495: log r8.w, r8.w
+ 496: mul r8.w, r8.w, cb0[1396].x
+ 497: exp r8.w, r8.w
+ 498: add r8.w, r5.z, r8.w
+ 499: mul r10.xy, r7.zwzz, r8.wwww
+ 500: round_ne r10.xy, r10.xyxx
+ 501: mul r10.xy, r10.xyxx, cb0[1397].zwzz
+ 502: mad r12.xy, r0.xyxx, cb0[1397].zwzz, r10.xyxx
+ 503: sample_l(texture2d)(float,float,float,float) r8.w, r12.xyxx, t1.yzwx, s0, l(0)
+ 504: mad r8.w, cb0[1298].z, r8.w, cb0[1298].w
+ 505: div r8.w, l(1.000000, 1.000000, 1.000000, 1.000000), r8.w
+ 506: add r12.z, -r12.y, l(1.000000)
+ 507: mad r10.zw, r12.xxxz, l(0.000000, 0.000000, 2.000000, 2.000000), l(0.000000, 0.000000, -1.000000, -1.000000)
+ 508: mul r10.zw, r8.wwww, r10.zzzw
+ 509: mul r12.xy, r5.xyxx, r10.zwzz
+ 510: mov r12.z, -r8.w
+ 511: mad r10.xy, r0.xyxx, cb0[1397].zwzz, -r10.xyxx
+ 512: sample_l(texture2d)(float,float,float,float) r8.w, r10.xyxx, t1.yzwx, s0, l(0)
+ 513: mad r8.w, cb0[1298].z, r8.w, cb0[1298].w
+ 514: div r8.w, l(1.000000, 1.000000, 1.000000, 1.000000), r8.w
+ 515: add r10.z, -r10.y, l(1.000000)
+ 516: mad r10.xy, r10.xzxx, l(2.000000, 2.000000, 0.000000, 0.000000), l(-1.000000, -1.000000, 0.000000, 0.000000)
+ 517: mul r10.xy, r8.wwww, r10.xyxx
+ 518: mul r10.xy, r5.xyxx, r10.xyxx
+ 519: mov r10.z, -r8.w
+ 520: add r11.xyw, -r1.xyxz, r12.xyxz
+ 521: add r10.xyz, -r1.xyzx, r10.xyzx
+ 522: dp3 r8.w, r11.xywx, r11.xywx
+ 523: sqrt r8.w, r8.w
+ 524: dp3 r9.z, r10.xyzx, r10.xyzx
+ 525: sqrt r9.z, r9.z
+ 526: div r11.xyw, r11.xyxw, r8.wwww
+ 527: div r10.xyz, r10.xyzx, r9.zzzz
+ 528: mad_sat r8.w, r8.w, -r0.z, r1.w
+ 529: mad_sat r9.z, r9.z, -r0.z, r1.w
+ 530: dp3 r10.w, r11.xywx, r6.xyzx
+ 531: dp3 r10.x, r10.xyzx, r6.xyzx
+ 532: add r10.xy, -r9.yxyy, r10.xwxx
+ 533: mad r8.w, r8.w, r10.y, r9.x
+ 534: mad r9.z, r9.z, r10.x, r9.y
+ 535: max r8.w, r8.w, r9.x
+ 536: max r9.z, r9.z, r9.y
+ 537: add r4.xyzw, r4.xyzw, l(3.090170, 4.944272, 3.000000, 5.562306)
+ 538: frc r4.xyw, r4.xyxw
+ 539: add r4.xyw, r4.xyxw, l(1.000000, 2.000000, 0.000000, 2.000000)
+ 540: mul r4.xyw, r4.xyxw, l(0.333333, 0.333333, 0.000000, 0.333333)
+ 541: log r4.xyw, r4.xyxw
+ 542: mul r4.xyw, r4.xyxw, cb0[1396].xxxx
+ 543: exp r4.xyw, r4.xyxw
+ 544: add r4.xyw, r5.zzzz, r4.xyxw
+ 545: mul r7.xyzw, r7.xyzw, r4.xxyy
+ 546: round_ne r7.xyzw, r7.xyzw
+ 547: mul r7.xyzw, r7.xyzw, cb0[1397].zwzw
+ 548: mad r10.xyzw, r0.xyxy, cb0[1397].zwzw, r7.xyzw
+ 549: sample_l(texture2d)(float,float,float,float) r4.x, r10.xyxx, t1.xyzw, s0, l(0)
+ 550: mad r4.x, cb0[1298].z, r4.x, cb0[1298].w
+ 551: div r4.x, l(1.000000, 1.000000, 1.000000, 1.000000), r4.x
+ 552: mad r12.xyzw, r10.xyzw, l(1.000000, -1.000000, 1.000000, -1.000000), l(0.000000, 1.000000, 0.000000, 1.000000)
+ 553: mad r12.xyzw, r12.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 554: mul r10.xy, r4.xxxx, r12.xyxx
+ 555: mul r13.xy, r5.xyxx, r10.xyxx
+ 556: mov r13.z, -r4.x
+ 557: mad r7.xyzw, r0.xyxy, cb0[1397].zwzw, -r7.xyzw
+ 558: sample_l(texture2d)(float,float,float,float) r4.x, r7.xyxx, t1.xyzw, s0, l(0)
+ 559: mad r4.x, cb0[1298].z, r4.x, cb0[1298].w
+ 560: div r4.x, l(1.000000, 1.000000, 1.000000, 1.000000), r4.x
+ 561: mad r14.xyzw, r7.xyzw, l(1.000000, -1.000000, 1.000000, -1.000000), l(0.000000, 1.000000, 0.000000, 1.000000)
+ 562: mad r14.xyzw, r14.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 563: mul r7.xy, r4.xxxx, r14.xyxx
+ 564: mul r15.xy, r5.xyxx, r7.xyxx
+ 565: mov r15.z, -r4.x
+ 566: add r11.xyw, -r1.xyxz, r13.xyxz
+ 567: add r13.xyz, -r1.xyzx, r15.xyzx
+ 568: dp3 r4.x, r11.xywx, r11.xywx
+ 569: dp3 r4.y, r13.xyzx, r13.xyzx
+ 570: sqrt r4.xy, r4.xyxx
+ 571: div r11.xyw, r11.xyxw, r4.xxxx
+ 572: div r13.xyz, r13.xyzx, r4.yyyy
+ 573: mad_sat r4.x, r4.x, -r0.z, r1.w
+ 574: mad_sat r4.y, r4.y, -r0.z, r1.w
+ 575: dp3 r5.z, r11.xywx, r6.xyzx
+ 576: dp3 r7.x, r13.xyzx, r6.xyzx
+ 577: add r5.z, -r9.x, r5.z
+ 578: mad r4.x, r4.x, r5.z, r9.x
+ 579: add r5.z, -r9.y, r7.x
+ 580: mad r4.y, r4.y, r5.z, r9.y
+ 581: max r4.x, r4.x, r8.w
+ 582: max r4.y, r4.y, r9.z
+ 583: sample_l(texture2d)(float,float,float,float) r5.z, r10.zwzz, t1.yzxw, s0, l(0)
+ 584: mad r5.z, cb0[1298].z, r5.z, cb0[1298].w
+ 585: div r5.z, l(1.000000, 1.000000, 1.000000, 1.000000), r5.z
+ 586: mul r7.xy, r5.zzzz, r12.zwzz
+ 587: mul r10.xy, r5.xyxx, r7.xyxx
+ 588: mov r10.z, -r5.z
+ 589: sample_l(texture2d)(float,float,float,float) r5.z, r7.zwzz, t1.yzxw, s0, l(0)
+ 590: mad r5.z, cb0[1298].z, r5.z, cb0[1298].w
+ 591: div r5.z, l(1.000000, 1.000000, 1.000000, 1.000000), r5.z
+ 592: mul r7.xy, r5.zzzz, r14.zwzz
+ 593: mul r7.xy, r5.xyxx, r7.xyxx
+ 594: mov r7.z, -r5.z
+ 595: add r10.xyz, -r1.xyzx, r10.xyzx
+ 596: add r7.xyz, -r1.xyzx, r7.xyzx
+ 597: dp3 r5.z, r10.xyzx, r10.xyzx
+ 598: sqrt r5.z, r5.z
+ 599: dp3 r7.w, r7.xyzx, r7.xyzx
+ 600: sqrt r7.w, r7.w
+ 601: div r10.xyz, r10.xyzx, r5.zzzz
+ 602: div r7.xyz, r7.xyzx, r7.wwww
+ 603: mad_sat r5.z, r5.z, -r0.z, r1.w
+ 604: mad_sat r7.w, r7.w, -r0.z, r1.w
+ 605: dp3 r8.w, r10.xyzx, r6.xyzx
+ 606: dp3 r7.x, r7.xyzx, r6.xyzx
+ 607: add r7.y, -r9.x, r8.w
+ 608: mad r5.z, r5.z, r7.y, r9.x
+ 609: add r7.x, -r9.y, r7.x
+ 610: mad r7.x, r7.w, r7.x, r9.y
+ 611: max r4.x, r4.x, r5.z
+ 612: max r4.y, r4.y, r7.x
+ 613: add r5.z, -abs(r4.x), l(1.000000)
+ 614: sqrt r5.z, r5.z
+ 615: mad r7.x, abs(r4.x), l(-0.018729), l(0.074261)
+ 616: mad r7.x, r7.x, abs(r4.x), l(-0.212114)
+ 617: mad r7.x, r7.x, abs(r4.x), l(1.570729)
+ 618: mul r7.y, r5.z, r7.x
+ 619: mad r7.y, r7.y, l(-2.000000), l(3.141593)
+ 620: lt r4.x, r4.x, -r4.x
+ 621: and r4.x, r4.x, r7.y
+ 622: mad r4.x, r7.x, r5.z, r4.x
+ 623: add r5.z, -abs(r4.y), l(1.000000)
+ 624: sqrt r5.z, r5.z
+ 625: mad r7.x, abs(r4.y), l(-0.018729), l(0.074261)
+ 626: mad r7.x, r7.x, abs(r4.y), l(-0.212114)
+ 627: mad r7.x, r7.x, abs(r4.y), l(1.570729)
+ 628: mul r7.y, r5.z, r7.x
+ 629: mad r7.y, r7.y, l(-2.000000), l(3.141593)
+ 630: lt r4.y, r4.y, -r4.y
+ 631: and r4.y, r4.y, r7.y
+ 632: mad r4.y, r7.x, r5.z, r4.y
+ 633: mad r4.x, -r5.w, r8.y, r4.x
+ 634: max r4.x, r4.x, l(-1.570796)
+ 635: min r4.x, r4.x, l(1.570796)
+ 636: mad r4.x, r5.w, r8.y, r4.x
+ 637: mad r4.y, -r5.w, r8.y, -r4.y
+ 638: max r4.y, r4.y, l(-1.570796)
+ 639: min r4.y, r4.y, l(1.570796)
+ 640: mad r4.y, r5.w, r8.y, r4.y
+ 641: add r4.xy, r4.xyxx, r4.xyxx
+ 642: sincos r5.z, null, r8.z
+ 643: mad r7.x, r4.x, r5.z, r8.x
+ 644: mad r4.x, -r5.w, r8.y, r4.x
+ 645: sincos null, r4.x, r4.x
+ 646: add r4.x, -r4.x, r7.x
+ 647: mad r5.z, r4.y, r5.z, r8.x
+ 648: mad r4.y, -r5.w, r8.y, r4.y
+ 649: sincos null, r4.y, r4.y
+ 650: add r4.y, -r4.y, r5.z
+ 651: mul r4.y, r4.y, l(0.250000)
+ 652: mad r4.x, r4.x, l(0.250000), r4.y
+ 653: mad r0.w, r6.w, r4.x, r0.w
+ 654: mul r4.x, r4.z, l(0.785398)
+ 655: sincos r4.x, r7.x, r4.x
+ 656: mov r7.y, r4.x
+ 657: mul r4.xy, r3.wwww, r7.xyxx
+ 658: dp2 r3.w, r7.xyxx, r6.xyxx
+ 659: mov r7.z, l(0)
+ 660: mad r7.xyz, -r3.wwww, r6.xyzx, r7.xyzx
+ 661: mul r8.xyz, r6.yzxy, r7.zxyz
+ 662: mad r8.xyz, r7.yzxy, r6.zxyz, -r8.xyzx
+ 663: dp3 r3.w, r8.xyzx, r8.xyzx
+ 664: rsq r3.w, r3.w
+ 665: mul r8.xyz, r3.wwww, r8.xyzx
+ 666: dp3 r3.w, r3.xyzx, r8.xyzx
+ 667: mad r8.xyz, -r8.xyzx, r3.wwww, r3.xyzx
+ 668: dp3 r3.z, r7.xyzx, r8.xyzx
+ 669: lt r3.w, l(0), r3.z
+ 670: lt r3.z, r3.z, l(0)
+ 671: iadd r3.z, -r3.w, r3.z
+ 672: itof r3.z, r3.z
+ 673: dp3 r3.w, r8.xyzx, r8.xyzx
+ 674: sqrt r3.w, r3.w
+ 675: dp3 r4.z, r8.xyzx, r6.xyzx
+ 676: div_sat r4.z, r4.z, r3.w
+ 677: add r5.z, -r4.z, l(1.000000)
+ 678: sqrt r5.z, r5.z
+ 679: mad r5.w, r4.z, l(-0.018729), l(0.074261)
+ 680: mad r5.w, r5.w, r4.z, l(-0.212114)
+ 681: mad r5.w, r5.w, r4.z, l(1.570729)
+ 682: mul r5.z, r5.z, r5.w
+ 683: mul r5.w, r3.z, r5.z
+ 684: mad r7.xy, r3.zzzz, r5.zzzz, l(1.570796, -1.570796, 0.000000, 0.000000)
+ 685: sincos null, r7.xy, r7.xyxx
+ 686: mul r7.zw, r4.xxxy, r9.wwww
+ 687: round_ne r7.zw, r7.zzzw
+ 688: mul r7.zw, r7.zzzw, cb0[1397].zzzw
+ 689: mad r8.xy, r0.xyxx, cb0[1397].zwzz, r7.zwzz
+ 690: sample_l(texture2d)(float,float,float,float) r6.w, r8.xyxx, t1.yzwx, s0, l(0)
+ 691: mad r6.w, cb0[1298].z, r6.w, cb0[1298].w
+ 692: div r6.w, l(1.000000, 1.000000, 1.000000, 1.000000), r6.w
+ 693: add r8.z, -r8.y, l(1.000000)
+ 694: mad r8.xy, r8.xzxx, l(2.000000, 2.000000, 0.000000, 0.000000), l(-1.000000, -1.000000, 0.000000, 0.000000)
+ 695: mul r8.xy, r6.wwww, r8.xyxx
+ 696: mul r8.xy, r5.xyxx, r8.xyxx
+ 697: mov r8.z, -r6.w
+ 698: mad r9.xy, r0.xyxx, cb0[1397].zwzz, -r7.zwzz
+ 699: sample_l(texture2d)(float,float,float,float) r6.w, r9.xyxx, t1.yzwx, s0, l(0)
+ 700: mad r6.w, cb0[1298].z, r6.w, cb0[1298].w
+ 701: div r6.w, l(1.000000, 1.000000, 1.000000, 1.000000), r6.w
+ 702: add r9.z, -r9.y, l(1.000000)
+ 703: mad r7.zw, r9.xxxz, l(0.000000, 0.000000, 2.000000, 2.000000), l(0.000000, 0.000000, -1.000000, -1.000000)
+ 704: mul r7.zw, r6.wwww, r7.zzzw
+ 705: mul r9.xy, r5.xyxx, r7.zwzz
+ 706: mov r9.z, -r6.w
+ 707: add r8.xyz, -r1.xyzx, r8.xyzx
+ 708: add r9.xyz, -r1.xyzx, r9.xyzx
+ 709: dp3 r6.w, r8.xyzx, r8.xyzx
+ 710: sqrt r6.w, r6.w
+ 711: dp3 r7.z, r9.xyzx, r9.xyzx
+ 712: sqrt r7.z, r7.z
+ 713: div r8.xyz, r8.xyzx, r6.wwww
+ 714: div r9.xyz, r9.xyzx, r7.zzzz
+ 715: mad_sat r6.w, r6.w, -r0.z, r1.w
+ 716: mad_sat r7.z, r7.z, -r0.z, r1.w
+ 717: dp3 r7.w, r8.xyzx, r6.xyzx
+ 718: dp3 r8.x, r9.xyzx, r6.xyzx
+ 719: add r7.w, -r7.x, r7.w
+ 720: mad r6.w, r6.w, r7.w, r7.x
+ 721: add r7.w, -r7.y, r8.x
+ 722: mad r7.z, r7.z, r7.w, r7.y
+ 723: max r6.w, r6.w, r7.x
+ 724: max r7.z, r7.z, r7.y
+ 725: mul r8.xy, r4.xyxx, r11.zzzz
+ 726: round_ne r8.xy, r8.xyxx
+ 727: mul r8.xy, r8.xyxx, cb0[1397].zwzz
+ 728: mad r9.xy, r0.xyxx, cb0[1397].zwzz, r8.xyxx
+ 729: sample_l(texture2d)(float,float,float,float) r7.w, r9.xyxx, t1.yzwx, s0, l(0)
+ 730: mad r7.w, cb0[1298].z, r7.w, cb0[1298].w
+ 731: div r7.w, l(1.000000, 1.000000, 1.000000, 1.000000), r7.w
+ 732: add r9.z, -r9.y, l(1.000000)
+ 733: mad r8.zw, r9.xxxz, l(0.000000, 0.000000, 2.000000, 2.000000), l(0.000000, 0.000000, -1.000000, -1.000000)
+ 734: mul r8.zw, r7.wwww, r8.zzzw
+ 735: mul r9.xy, r5.xyxx, r8.zwzz
+ 736: mov r9.z, -r7.w
+ 737: mad r8.xy, r0.xyxx, cb0[1397].zwzz, -r8.xyxx
+ 738: sample_l(texture2d)(float,float,float,float) r7.w, r8.xyxx, t1.yzwx, s0, l(0)
+ 739: mad r7.w, cb0[1298].z, r7.w, cb0[1298].w
+ 740: div r7.w, l(1.000000, 1.000000, 1.000000, 1.000000), r7.w
+ 741: add r8.z, -r8.y, l(1.000000)
+ 742: mad r8.xy, r8.xzxx, l(2.000000, 2.000000, 0.000000, 0.000000), l(-1.000000, -1.000000, 0.000000, 0.000000)
+ 743: mul r8.xy, r7.wwww, r8.xyxx
+ 744: mul r8.xy, r5.xyxx, r8.xyxx
+ 745: mov r8.z, -r7.w
+ 746: add r9.xyz, -r1.xyzx, r9.xyzx
+ 747: add r8.xyz, -r1.xyzx, r8.xyzx
+ 748: dp3 r7.w, r9.xyzx, r9.xyzx
+ 749: sqrt r7.w, r7.w
+ 750: dp3 r8.w, r8.xyzx, r8.xyzx
+ 751: sqrt r8.w, r8.w
+ 752: div r9.xyz, r9.xyzx, r7.wwww
+ 753: div r8.xyz, r8.xyzx, r8.wwww
+ 754: mad_sat r7.w, r7.w, -r0.z, r1.w
+ 755: mad_sat r8.w, r8.w, -r0.z, r1.w
+ 756: dp3 r9.x, r9.xyzx, r6.xyzx
+ 757: dp3 r8.x, r8.xyzx, r6.xyzx
+ 758: add r8.y, -r7.x, r9.x
+ 759: mad r7.w, r7.w, r8.y, r7.x
+ 760: add r8.x, -r7.y, r8.x
+ 761: mad r8.x, r8.w, r8.x, r7.y
+ 762: max r6.w, r6.w, r7.w
+ 763: max r7.z, r7.z, r8.x
+ 764: mul r4.xy, r4.xyxx, r4.wwww
+ 765: round_ne r4.xy, r4.xyxx
+ 766: mul r4.xy, r4.xyxx, cb0[1397].zwzz
+ 767: mad r8.xy, r0.xyxx, cb0[1397].zwzz, r4.xyxx
+ 768: sample_l(texture2d)(float,float,float,float) r4.w, r8.xyxx, t1.yzwx, s0, l(0)
+ 769: mad r4.w, cb0[1298].z, r4.w, cb0[1298].w
+ 770: div r4.w, l(1.000000, 1.000000, 1.000000, 1.000000), r4.w
+ 771: add r8.z, -r8.y, l(1.000000)
+ 772: mad r8.xy, r8.xzxx, l(2.000000, 2.000000, 0.000000, 0.000000), l(-1.000000, -1.000000, 0.000000, 0.000000)
+ 773: mul r8.xy, r4.wwww, r8.xyxx
+ 774: mul r8.xy, r5.xyxx, r8.xyxx
+ 775: mov r8.z, -r4.w
+ 776: mad r9.xy, r0.xyxx, cb0[1397].zwzz, -r4.xyxx
+ 777: sample_l(texture2d)(float,float,float,float) r0.x, r9.xyxx, t1.xyzw, s0, l(0)
+ 778: mad r0.x, cb0[1298].z, r0.x, cb0[1298].w
+ 779: div r0.x, l(1.000000, 1.000000, 1.000000, 1.000000), r0.x
+ 780: add r9.z, -r9.y, l(1.000000)
+ 781: mad r4.xy, r9.xzxx, l(2.000000, 2.000000, 0.000000, 0.000000), l(-1.000000, -1.000000, 0.000000, 0.000000)
+ 782: mul r4.xy, r0.xxxx, r4.xyxx
+ 783: mul r9.xy, r5.xyxx, r4.xyxx
+ 784: mov r9.z, -r0.x
+ 785: add r4.xyw, -r1.xyxz, r8.xyxz
+ 786: add r1.xyz, -r1.xyzx, r9.xyzx
+ 787: dp3 r0.x, r4.xywx, r4.xywx
+ 788: dp3 r0.y, r1.xyzx, r1.xyzx
+ 789: sqrt r0.xy, r0.xyxx
+ 790: div r4.xyw, r4.xyxw, r0.xxxx
+ 791: div r1.xyz, r1.xyzx, r0.yyyy
+ 792: mad_sat r0.x, r0.x, -r0.z, r1.w
+ 793: mad_sat r0.y, r0.y, -r0.z, r1.w
+ 794: dp3 r0.z, r4.xywx, r6.xyzx
+ 795: dp3 r1.x, r1.xyzx, r6.xyzx
+ 796: add r0.z, -r7.x, r0.z
+ 797: mad r0.x, r0.x, r0.z, r7.x
+ 798: add r0.z, -r7.y, r1.x
+ 799: mad r0.y, r0.y, r0.z, r7.y
+ 800: max r0.x, r0.x, r6.w
+ 801: max r0.y, r0.y, r7.z
+ 802: add r0.z, -abs(r0.x), l(1.000000)
+ 803: sqrt r0.z, r0.z
+ 804: mad r1.x, abs(r0.x), l(-0.018729), l(0.074261)
+ 805: mad r1.x, r1.x, abs(r0.x), l(-0.212114)
+ 806: mad r1.x, r1.x, abs(r0.x), l(1.570729)
+ 807: mul r1.y, r0.z, r1.x
+ 808: mad r1.y, r1.y, l(-2.000000), l(3.141593)
+ 809: lt r0.x, r0.x, -r0.x
+ 810: and r0.x, r0.x, r1.y
+ 811: mad r0.x, r1.x, r0.z, r0.x
+ 812: add r0.z, -abs(r0.y), l(1.000000)
+ 813: sqrt r0.z, r0.z
+ 814: mad r1.x, abs(r0.y), l(-0.018729), l(0.074261)
+ 815: mad r1.x, r1.x, abs(r0.y), l(-0.212114)
+ 816: mad r1.x, r1.x, abs(r0.y), l(1.570729)
+ 817: mul r1.y, r0.z, r1.x
+ 818: mad r1.y, r1.y, l(-2.000000), l(3.141593)
+ 819: lt r0.y, r0.y, -r0.y
+ 820: and r0.y, r0.y, r1.y
+ 821: mad r0.y, r1.x, r0.z, r0.y
+ 822: mad r0.x, -r3.z, r5.z, r0.x
+ 823: max r0.x, r0.x, l(-1.570796)
+ 824: min r0.x, r0.x, l(1.570796)
+ 825: mad r0.x, r3.z, r5.z, r0.x
+ 826: mad r0.y, -r3.z, r5.z, -r0.y
+ 827: max r0.y, r0.y, l(-1.570796)
+ 828: min r0.y, r0.y, l(1.570796)
+ 829: mad r0.y, r3.z, r5.z, r0.y
+ 830: add r0.xy, r0.xyxx, r0.xyxx
+ 831: sincos r0.z, null, r5.w
+ 832: mad r1.x, r0.x, r0.z, r4.z
+ 833: mad r0.x, -r3.z, r5.z, r0.x
+ 834: sincos null, r0.x, r0.x
+ 835: add r0.x, -r0.x, r1.x
+ 836: mad r0.z, r0.y, r0.z, r4.z
+ 837: mad r0.y, -r3.z, r5.z, r0.y
+ 838: sincos null, r0.y, r0.y
+ 839: add r0.y, -r0.y, r0.z
+ 840: mul r0.y, r0.y, l(0.250000)
+ 841: mad r0.x, r0.x, l(0.250000), r0.y
+ 842: mad r0.x, r3.w, r0.x, r0.w
+ 843: mul r0.x, r0.x, l(0.250000)
+ 844: max r0.x, r0.x, l(0.030000)
+ 845: min r2.x, r0.x, l(1.000000)
+ 846: mad r2.yz, r3.xxyx, l(0.000000, 0.500000, 0.500000, 0.000000), l(0.000000, 0.500000, 0.500000, 0.000000)
+ 847: store_uav_typed u0.xyzw, vThreadID.xyyy, r2.xyzw
+ 848: ret

@@ -1,0 +1,30 @@
+capture <Result: 'Success'>
+dispatch ok 6797
+dispatch ok 6809
+dispatch ok 6821
+final <Result: 'Success'>
+scene_only <Result: 'Success'>
+with_char <Result: 'Success'>
+with_outline <Result: 'Success'>
+normal <Result: 'Success'>
+after_ss <Result: 'Success'>
+half_6864 <Result: 'Success'>
+after_trans <Result: 'Success'>
+taa_7361 <Result: 'Success'>
+mask_7378 <Result: 'Success'>
+prefilter <Result: 'Success'>
+bloom_up <Result: 'Success'>
+comp <Result: 'Success'>
+ui <Result: 'Success'>
+lut <Result: 'Success'>
+probe24 <Result: 'Success'>
+shadow_main <Result: 'Success'>
+shadow_add <Result: 'An invalid parameter was passed to RenderDoc's API: Invalid ID for ResourceId::0 getting texture data'>
+depth_main <Result: 'Success'>
+od_scene <Result: 'An invalid parameter was passed to RenderDoc's API: Invalid ID for ResourceId::0 getting texture data'>
+od_scene_draw <Result: 'An invalid parameter was passed to RenderDoc's API: Invalid ID for ResourceId::0 getting texture data'>
+od_all <Result: 'Success'>
+od_all_draw <Result: 'Success'>
+od_trans <Result: 'Success'>
+od_trans_draw <Result: 'Success'>
+done

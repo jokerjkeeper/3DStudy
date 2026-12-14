@@ -1,0 +1,837 @@
+Shader hash b1be8d4b-5f8805b3-92dc1272-64628415
+
+cs_5_0
+      dcl_globalFlags refactoringAllowed
+      dcl_constantbuffer cb0[1398], immediateIndexed
+      dcl_resource_texture2d (float,float,float,float) t0
+      dcl_uav_typed_texture2d (float,float,float,float) u0
+      dcl_input vThreadIDInGroupFlattened
+      dcl_input vThreadGroupID.xy
+      dcl_input vThreadID.xy
+      dcl_temps 12
+      dcl_tgsm_structured g0, 16, 82
+      dcl_tgsm_structured g1, 4, 66
+      dcl_thread_group 1, 64, 1
+   0: imul null, r0.x, cb0[1395].z, cb0[1395].z
+   1: udiv null, r0.x, cb0[1395].y, r0.x
+   2: udiv r0.x, null, r0.x, cb0[1395].z
+   3: udiv null, r0.y, vThreadID.y, cb0[1395].z
+   4: ishl r1.w, vThreadIDInGroupFlattened.x, l(1)
+   5: ilt r0.z, r1.w, l(81)
+   6: if_nz r0.z
+   7:   ishl r0.zw, vThreadGroupID.xxxy, l(0, 0, 0, 6)
+   8:   mov r1.xz, l(1, 0, 0, 0)
+   9:   mov r1.y, cb0[1395].z
+  10:   udiv r2.xy, null, r0.zwzz, r1.xyxx
+  11:   iadd r2.z, r2.y, l(-9)
+  12:   iadd r1.xy, r1.zwzz, r2.xzxx
+  13:   utof r0.z, cb0[1395].z
+  14:   div r0.z, cb0[1397].y, r0.z
+  15:   ftoi r3.x, cb0[1397].x
+  16:   ftoi r3.y, r0.z
+  17:   iadd r0.zw, r3.xxxy, l(0, 0, -1, -1)
+  18:   imax r1.z, r1.y, l(0)
+  19:   imin r3.xy, r0.zwzz, r1.xzxx
+  20:   mov r3.zw, l(0, 0, 0, 0)
+  21:   ld_indexable(texture2d)(float,float,float,float) r3.xyzw, r3.xyzw, t0.xyzw
+  22:   store_structured g0.xyzw, r1.w, l(0), r3.xyzw
+  23:   imad r1.y, vThreadIDInGroupFlattened.x, l(2), l(1)
+  24:   mov r1.x, l(0)
+  25:   iadd r2.xy, r1.xyxx, r2.xzxx
+  26:   imax r2.z, r2.y, l(0)
+  27:   imin r2.xy, r0.zwzz, r2.xzxx
+  28:   mov r2.zw, l(0, 0, 0, 0)
+  29:   ld_indexable(texture2d)(float,float,float,float) r2.xyzw, r2.xyzw, t0.xyzw
+  30:   store_structured g0.xyzw, r1.y, l(0), r2.xyzw
+  31: endif
+  32: sync_g_t
+  33: ult r0.z, r1.w, l(65)
+  34: if_nz r0.z
+  35:   iadd r2.xyzw, r1.wwww, l(2, 4, 6, 8)
+  36:   ld_structured r1.xyz, r2.w, l(4), g0.xyzx
+  37:   ld_structured r3.xyzw, r1.w, l(0), g0.xyzw
+  38:   mov r4.xy, r1.xyxx
+  39:   mov r4.zw, r3.yyyz
+  40:   mad r5.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+  41:   dp2 r0.z, r5.xyxx, r5.xyxx
+  42:   add r0.z, -r0.z, l(1.000000)
+  43:   max r0.z, r0.z, l(0)
+  44:   sqrt r6.z, r0.z
+  45:   dp2 r0.z, r5.zwzz, r5.zwzz
+  46:   add r0.z, -r0.z, l(1.000000)
+  47:   max r0.z, r0.z, l(0)
+  48:   sqrt r7.z, r0.z
+  49:   mov r6.xy, r5.xyxx
+  50:   mov r7.xy, r5.zwzz
+  51:   dp3_sat r0.z, r6.xyzx, r7.xyzx
+  52:   add r0.w, r1.z, -r3.w
+  53:   mul r0.w, abs(r0.w), l(100.000000)
+  54:   min r0.w, r0.w, l(1.000000)
+  55:   add r0.w, -r0.w, l(1.000000)
+  56:   mul r0.z, r0.w, r0.z
+  57:   mul r0.w, r0.z, l(0.014076)
+  58:   imad r1.x, vThreadIDInGroupFlattened.x, l(2), l(1)
+  59:   ld_structured r5.xyzw, r1.x, l(0), g0.xyzw
+  60:   mov r4.zw, r5.yyyz
+  61:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+  62:   dp2 r1.y, r6.xyxx, r6.xyxx
+  63:   add r1.y, -r1.y, l(1.000000)
+  64:   max r1.y, r1.y, l(0)
+  65:   sqrt r7.z, r1.y
+  66:   dp2 r1.y, r6.zwzz, r6.zwzz
+  67:   add r1.y, -r1.y, l(1.000000)
+  68:   max r1.y, r1.y, l(0)
+  69:   sqrt r8.z, r1.y
+  70:   mov r7.xy, r6.xyxx
+  71:   mov r8.xy, r6.zwzz
+  72:   dp3_sat r1.y, r7.xyzx, r8.xyzx
+  73:   add r3.y, r1.z, -r5.w
+  74:   mul r3.y, abs(r3.y), l(100.000000)
+  75:   min r3.y, r3.y, l(1.000000)
+  76:   add r3.y, -r3.y, l(1.000000)
+  77:   mul r1.y, r1.y, r3.y
+  78:   mul r1.y, r1.y, l(0.022439)
+  79:   mul r3.y, r1.y, r5.x
+  80:   mad r0.w, r3.x, r0.w, r3.y
+  81:   mad r0.z, r0.z, l(0.014076), r1.y
+  82:   ld_structured r3.xyzw, r2.x, l(0), g0.xyzw
+  83:   mov r4.zw, r3.yyyz
+  84:   mad r5.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+  85:   dp2 r1.y, r5.xyxx, r5.xyxx
+  86:   add r1.y, -r1.y, l(1.000000)
+  87:   max r1.y, r1.y, l(0)
+  88:   sqrt r6.z, r1.y
+  89:   dp2 r1.y, r5.zwzz, r5.zwzz
+  90:   add r1.y, -r1.y, l(1.000000)
+  91:   max r1.y, r1.y, l(0)
+  92:   sqrt r7.z, r1.y
+  93:   mov r6.xy, r5.xyxx
+  94:   mov r7.xy, r5.zwzz
+  95:   dp3_sat r1.y, r6.xyzx, r7.xyzx
+  96:   add r3.y, r1.z, -r3.w
+  97:   mul r3.y, abs(r3.y), l(100.000000)
+  98:   min r3.y, r3.y, l(1.000000)
+  99:   add r3.y, -r3.y, l(1.000000)
+ 100:   mul r1.y, r1.y, r3.y
+ 101:   mul r3.y, r1.y, l(0.033613)
+ 102:   mad r0.w, r3.x, r3.y, r0.w
+ 103:   mad r0.z, r1.y, l(0.033613), r0.z
+ 104:   iadd r3.xyzw, r2.xyzw, l(1, 1, 1, 1)
+ 105:   ld_structured r5.xyzw, r3.x, l(0), g0.xyzw
+ 106:   mov r4.zw, r5.yyyz
+ 107:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 108:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 109:   add r1.y, -r1.y, l(1.000000)
+ 110:   max r1.y, r1.y, l(0)
+ 111:   sqrt r7.z, r1.y
+ 112:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 113:   add r1.y, -r1.y, l(1.000000)
+ 114:   max r1.y, r1.y, l(0)
+ 115:   sqrt r8.z, r1.y
+ 116:   mov r7.xy, r6.xyxx
+ 117:   mov r8.xy, r6.zwzz
+ 118:   dp3_sat r1.y, r7.xyzx, r8.xyzx
+ 119:   add r2.x, r1.z, -r5.w
+ 120:   mul r2.x, abs(r2.x), l(100.000000)
+ 121:   min r2.x, r2.x, l(1.000000)
+ 122:   add r2.x, -r2.x, l(1.000000)
+ 123:   mul r1.y, r1.y, r2.x
+ 124:   mul r2.x, r1.y, l(0.047318)
+ 125:   mad r0.w, r5.x, r2.x, r0.w
+ 126:   mad r0.z, r1.y, l(0.047318), r0.z
+ 127:   ld_structured r5.xyzw, r2.y, l(0), g0.xyzw
+ 128:   mov r4.zw, r5.yyyz
+ 129:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 130:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 131:   add r1.y, -r1.y, l(1.000000)
+ 132:   max r1.y, r1.y, l(0)
+ 133:   sqrt r7.z, r1.y
+ 134:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 135:   add r1.y, -r1.y, l(1.000000)
+ 136:   max r1.y, r1.y, l(0)
+ 137:   sqrt r8.z, r1.y
+ 138:   mov r7.xy, r6.xyxx
+ 139:   mov r8.xy, r6.zwzz
+ 140:   dp3_sat r1.y, r7.xyzx, r8.xyzx
+ 141:   add r2.x, r1.z, -r5.w
+ 142:   mul r2.x, abs(r2.x), l(100.000000)
+ 143:   min r2.x, r2.x, l(1.000000)
+ 144:   add r2.x, -r2.x, l(1.000000)
+ 145:   mul r1.y, r1.y, r2.x
+ 146:   mul r2.x, r1.y, l(0.062595)
+ 147:   mad r0.w, r5.x, r2.x, r0.w
+ 148:   mad r0.z, r1.y, l(0.062595), r0.z
+ 149:   ld_structured r5.xyzw, r3.y, l(0), g0.xyzw
+ 150:   mov r4.zw, r5.yyyz
+ 151:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 152:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 153:   add r1.y, -r1.y, l(1.000000)
+ 154:   max r1.y, r1.y, l(0)
+ 155:   sqrt r7.z, r1.y
+ 156:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 157:   add r1.y, -r1.y, l(1.000000)
+ 158:   max r1.y, r1.y, l(0)
+ 159:   sqrt r8.z, r1.y
+ 160:   mov r7.xy, r6.xyxx
+ 161:   mov r8.xy, r6.zwzz
+ 162:   dp3_sat r1.y, r7.xyzx, r8.xyzx
+ 163:   add r2.x, r1.z, -r5.w
+ 164:   mul r2.x, abs(r2.x), l(100.000000)
+ 165:   min r2.x, r2.x, l(1.000000)
+ 166:   add r2.x, -r2.x, l(1.000000)
+ 167:   mul r1.y, r1.y, r2.x
+ 168:   mul r2.x, r1.y, l(0.077812)
+ 169:   mad r0.w, r5.x, r2.x, r0.w
+ 170:   mad r0.z, r1.y, l(0.077812), r0.z
+ 171:   ld_structured r5.xyzw, r2.z, l(0), g0.xyzw
+ 172:   mov r4.zw, r5.yyyz
+ 173:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 174:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 175:   add r1.y, -r1.y, l(1.000000)
+ 176:   max r1.y, r1.y, l(0)
+ 177:   sqrt r2.z, r1.y
+ 178:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 179:   add r1.y, -r1.y, l(1.000000)
+ 180:   max r1.y, r1.y, l(0)
+ 181:   sqrt r7.z, r1.y
+ 182:   mov r2.xy, r6.xyxx
+ 183:   mov r7.xy, r6.zwzz
+ 184:   dp3_sat r1.y, r2.xyzx, r7.xyzx
+ 185:   add r2.x, r1.z, -r5.w
+ 186:   mul r2.x, abs(r2.x), l(100.000000)
+ 187:   min r2.x, r2.x, l(1.000000)
+ 188:   add r2.x, -r2.x, l(1.000000)
+ 189:   mul r1.y, r1.y, r2.x
+ 190:   mul r2.x, r1.y, l(0.090898)
+ 191:   mad r0.w, r5.x, r2.x, r0.w
+ 192:   mad r0.z, r1.y, l(0.090898), r0.z
+ 193:   ld_structured r5.xyzw, r3.z, l(0), g0.xyzw
+ 194:   mov r4.zw, r5.yyyz
+ 195:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 196:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 197:   add r1.y, -r1.y, l(1.000000)
+ 198:   max r1.y, r1.y, l(0)
+ 199:   sqrt r2.z, r1.y
+ 200:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 201:   add r1.y, -r1.y, l(1.000000)
+ 202:   max r1.y, r1.y, l(0)
+ 203:   sqrt r3.z, r1.y
+ 204:   mov r2.xy, r6.xyxx
+ 205:   mov r3.xy, r6.zwzz
+ 206:   dp3_sat r1.y, r2.xyzx, r3.xyzx
+ 207:   add r2.x, r1.z, -r5.w
+ 208:   mul r2.x, abs(r2.x), l(100.000000)
+ 209:   min r2.x, r2.x, l(1.000000)
+ 210:   add r2.x, -r2.x, l(1.000000)
+ 211:   mul r1.y, r1.y, r2.x
+ 212:   mul r2.x, r1.y, l(0.099783)
+ 213:   mad r0.w, r5.x, r2.x, r0.w
+ 214:   mad r0.z, r1.y, l(0.099783), r0.z
+ 215:   ld_structured r2.xyzw, r2.w, l(0), g0.xyzw
+ 216:   mov r4.zw, r2.yyyz
+ 217:   mad r5.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 218:   dp2 r1.y, r5.xyxx, r5.xyxx
+ 219:   add r1.y, -r1.y, l(1.000000)
+ 220:   max r1.y, r1.y, l(0)
+ 221:   sqrt r3.z, r1.y
+ 222:   dp2 r1.y, r5.zwzz, r5.zwzz
+ 223:   add r1.y, -r1.y, l(1.000000)
+ 224:   max r1.y, r1.y, l(0)
+ 225:   sqrt r6.z, r1.y
+ 226:   mov r3.xy, r5.xyxx
+ 227:   mov r6.xy, r5.zwzz
+ 228:   dp3_sat r1.y, r3.xyzx, r6.xyzx
+ 229:   add r2.y, r1.z, -r2.w
+ 230:   mul r2.y, abs(r2.y), l(100.000000)
+ 231:   min r2.y, r2.y, l(1.000000)
+ 232:   add r2.y, -r2.y, l(1.000000)
+ 233:   mul r1.y, r1.y, r2.y
+ 234:   mul r2.y, r1.y, l(0.102934)
+ 235:   mad r0.w, r2.x, r2.y, r0.w
+ 236:   mad r0.z, r1.y, l(0.102934), r0.z
+ 237:   ld_structured r2.xyzw, r3.w, l(0), g0.xyzw
+ 238:   mov r4.zw, r2.yyyz
+ 239:   mad r3.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 240:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 241:   add r1.y, -r1.y, l(1.000000)
+ 242:   max r1.y, r1.y, l(0)
+ 243:   sqrt r5.z, r1.y
+ 244:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 245:   add r1.y, -r1.y, l(1.000000)
+ 246:   max r1.y, r1.y, l(0)
+ 247:   sqrt r6.z, r1.y
+ 248:   mov r5.xy, r3.xyxx
+ 249:   mov r6.xy, r3.zwzz
+ 250:   dp3_sat r1.y, r5.xyzx, r6.xyzx
+ 251:   add r2.y, r1.z, -r2.w
+ 252:   mul r2.y, abs(r2.y), l(100.000000)
+ 253:   min r2.y, r2.y, l(1.000000)
+ 254:   add r2.y, -r2.y, l(1.000000)
+ 255:   mul r1.y, r1.y, r2.y
+ 256:   mul r2.y, r1.y, l(0.099783)
+ 257:   mad r0.w, r2.x, r2.y, r0.w
+ 258:   mad r0.z, r1.y, l(0.099783), r0.z
+ 259:   iadd r2.xyzw, r1.wwww, l(10, 12, 14, 16)
+ 260:   ld_structured r3.xyzw, r2.x, l(0), g0.xyzw
+ 261:   mov r4.zw, r3.yyyz
+ 262:   mad r5.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 263:   dp2 r1.y, r5.xyxx, r5.xyxx
+ 264:   add r1.y, -r1.y, l(1.000000)
+ 265:   max r1.y, r1.y, l(0)
+ 266:   sqrt r6.z, r1.y
+ 267:   dp2 r1.y, r5.zwzz, r5.zwzz
+ 268:   add r1.y, -r1.y, l(1.000000)
+ 269:   max r1.y, r1.y, l(0)
+ 270:   sqrt r7.z, r1.y
+ 271:   mov r6.xy, r5.xyxx
+ 272:   mov r7.xy, r5.zwzz
+ 273:   dp3_sat r1.y, r6.xyzx, r7.xyzx
+ 274:   add r3.y, r1.z, -r3.w
+ 275:   mul r3.y, abs(r3.y), l(100.000000)
+ 276:   min r3.y, r3.y, l(1.000000)
+ 277:   add r3.y, -r3.y, l(1.000000)
+ 278:   mul r1.y, r1.y, r3.y
+ 279:   mul r3.y, r1.y, l(0.090898)
+ 280:   mad r0.w, r3.x, r3.y, r0.w
+ 281:   mad r0.z, r1.y, l(0.090898), r0.z
+ 282:   iadd r3.xyz, r2.xyzx, l(1, 1, 1, 0)
+ 283:   ld_structured r5.xyzw, r3.x, l(0), g0.xyzw
+ 284:   mov r4.zw, r5.yyyz
+ 285:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 286:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 287:   add r1.y, -r1.y, l(1.000000)
+ 288:   max r1.y, r1.y, l(0)
+ 289:   sqrt r7.z, r1.y
+ 290:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 291:   add r1.y, -r1.y, l(1.000000)
+ 292:   max r1.y, r1.y, l(0)
+ 293:   sqrt r8.z, r1.y
+ 294:   mov r7.xy, r6.xyxx
+ 295:   mov r8.xy, r6.zwzz
+ 296:   dp3_sat r1.y, r7.xyzx, r8.xyzx
+ 297:   add r2.x, r1.z, -r5.w
+ 298:   mul r2.x, abs(r2.x), l(100.000000)
+ 299:   min r2.x, r2.x, l(1.000000)
+ 300:   add r2.x, -r2.x, l(1.000000)
+ 301:   mul r1.y, r1.y, r2.x
+ 302:   mul r2.x, r1.y, l(0.077812)
+ 303:   mad r0.w, r5.x, r2.x, r0.w
+ 304:   mad r0.z, r1.y, l(0.077812), r0.z
+ 305:   ld_structured r5.xyzw, r2.y, l(0), g0.xyzw
+ 306:   mov r4.zw, r5.yyyz
+ 307:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 308:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 309:   add r1.y, -r1.y, l(1.000000)
+ 310:   max r1.y, r1.y, l(0)
+ 311:   sqrt r7.z, r1.y
+ 312:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 313:   add r1.y, -r1.y, l(1.000000)
+ 314:   max r1.y, r1.y, l(0)
+ 315:   sqrt r8.z, r1.y
+ 316:   mov r7.xy, r6.xyxx
+ 317:   mov r8.xy, r6.zwzz
+ 318:   dp3_sat r1.y, r7.xyzx, r8.xyzx
+ 319:   add r2.x, r1.z, -r5.w
+ 320:   mul r2.x, abs(r2.x), l(100.000000)
+ 321:   min r2.x, r2.x, l(1.000000)
+ 322:   add r2.x, -r2.x, l(1.000000)
+ 323:   mul r1.y, r1.y, r2.x
+ 324:   mul r2.x, r1.y, l(0.062595)
+ 325:   mad r0.w, r5.x, r2.x, r0.w
+ 326:   mad r0.z, r1.y, l(0.062595), r0.z
+ 327:   ld_structured r5.xyzw, r3.y, l(0), g0.xyzw
+ 328:   mov r4.zw, r5.yyyz
+ 329:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 330:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 331:   add r1.y, -r1.y, l(1.000000)
+ 332:   max r1.y, r1.y, l(0)
+ 333:   sqrt r7.z, r1.y
+ 334:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 335:   add r1.y, -r1.y, l(1.000000)
+ 336:   max r1.y, r1.y, l(0)
+ 337:   sqrt r8.z, r1.y
+ 338:   mov r7.xy, r6.xyxx
+ 339:   mov r8.xy, r6.zwzz
+ 340:   dp3_sat r1.y, r7.xyzx, r8.xyzx
+ 341:   add r2.x, r1.z, -r5.w
+ 342:   mul r2.x, abs(r2.x), l(100.000000)
+ 343:   min r2.x, r2.x, l(1.000000)
+ 344:   add r2.x, -r2.x, l(1.000000)
+ 345:   mul r1.y, r1.y, r2.x
+ 346:   mul r2.x, r1.y, l(0.047318)
+ 347:   mad r0.w, r5.x, r2.x, r0.w
+ 348:   mad r0.z, r1.y, l(0.047318), r0.z
+ 349:   ld_structured r5.xyzw, r2.z, l(0), g0.xyzw
+ 350:   mov r4.zw, r5.yyyz
+ 351:   mad r6.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 352:   dp2 r1.y, r6.xyxx, r6.xyxx
+ 353:   add r1.y, -r1.y, l(1.000000)
+ 354:   max r1.y, r1.y, l(0)
+ 355:   sqrt r2.z, r1.y
+ 356:   dp2 r1.y, r6.zwzz, r6.zwzz
+ 357:   add r1.y, -r1.y, l(1.000000)
+ 358:   max r1.y, r1.y, l(0)
+ 359:   sqrt r7.z, r1.y
+ 360:   mov r2.xy, r6.xyxx
+ 361:   mov r7.xy, r6.zwzz
+ 362:   dp3_sat r1.y, r2.xyzx, r7.xyzx
+ 363:   add r2.x, r1.z, -r5.w
+ 364:   mul r2.x, abs(r2.x), l(100.000000)
+ 365:   min r2.x, r2.x, l(1.000000)
+ 366:   add r2.x, -r2.x, l(1.000000)
+ 367:   mul r1.y, r1.y, r2.x
+ 368:   mul r2.x, r1.y, l(0.033613)
+ 369:   mad r0.w, r5.x, r2.x, r0.w
+ 370:   mad r0.z, r1.y, l(0.033613), r0.z
+ 371:   ld_structured r3.xyzw, r3.z, l(0), g0.xyzw
+ 372:   mov r4.zw, r3.yyyz
+ 373:   mad r5.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 374:   dp2 r1.y, r5.xyxx, r5.xyxx
+ 375:   add r1.y, -r1.y, l(1.000000)
+ 376:   max r1.y, r1.y, l(0)
+ 377:   sqrt r2.z, r1.y
+ 378:   dp2 r1.y, r5.zwzz, r5.zwzz
+ 379:   add r1.y, -r1.y, l(1.000000)
+ 380:   max r1.y, r1.y, l(0)
+ 381:   sqrt r6.z, r1.y
+ 382:   mov r2.xy, r5.xyxx
+ 383:   mov r6.xy, r5.zwzz
+ 384:   dp3_sat r1.y, r2.xyzx, r6.xyzx
+ 385:   add r2.x, r1.z, -r3.w
+ 386:   mul r2.x, abs(r2.x), l(100.000000)
+ 387:   min r2.x, r2.x, l(1.000000)
+ 388:   add r2.x, -r2.x, l(1.000000)
+ 389:   mul r1.y, r1.y, r2.x
+ 390:   mul r2.x, r1.y, l(0.022439)
+ 391:   mad r0.w, r3.x, r2.x, r0.w
+ 392:   mad r0.z, r1.y, l(0.022439), r0.z
+ 393:   ld_structured r2.xyzw, r2.w, l(0), g0.xyzw
+ 394:   mov r4.zw, r2.yyyz
+ 395:   mad r3.xyzw, r4.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 396:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 397:   add r1.y, -r1.y, l(1.000000)
+ 398:   max r1.y, r1.y, l(0)
+ 399:   sqrt r4.z, r1.y
+ 400:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 401:   add r1.y, -r1.y, l(1.000000)
+ 402:   max r1.y, r1.y, l(0)
+ 403:   sqrt r5.z, r1.y
+ 404:   mov r4.xy, r3.xyxx
+ 405:   mov r5.xy, r3.zwzz
+ 406:   dp3_sat r1.y, r4.xyzx, r5.xyzx
+ 407:   add r1.z, r1.z, -r2.w
+ 408:   mul r1.z, abs(r1.z), l(100.000000)
+ 409:   min r1.z, r1.z, l(1.000000)
+ 410:   add r1.z, -r1.z, l(1.000000)
+ 411:   mul r1.y, r1.z, r1.y
+ 412:   mul r1.z, r1.y, l(0.014076)
+ 413:   mad r0.w, r2.x, r1.z, r0.w
+ 414:   mad r0.z, r1.y, l(0.014076), r0.z
+ 415:   div r0.z, r0.w, r0.z
+ 416:   store_structured g1.x, r1.w, l(0), r0.z
+ 417:   iadd r2.xyzw, r1.xxxx, l(7, -1, 1, 3)
+ 418:   iadd r3.xyzw, r2.xyzw, l(1, 1, 1, 1)
+ 419:   ld_structured r4.xyz, r3.x, l(4), g0.xyzx
+ 420:   ld_structured r5.xyzw, r3.y, l(0), g0.xyzw
+ 421:   mov r6.xy, r4.xyxx
+ 422:   mov r6.zw, r5.yyyz
+ 423:   mad r7.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 424:   dp2 r0.z, r7.xyxx, r7.xyxx
+ 425:   add r0.z, -r0.z, l(1.000000)
+ 426:   max r0.z, r0.z, l(0)
+ 427:   sqrt r8.z, r0.z
+ 428:   dp2 r0.z, r7.zwzz, r7.zwzz
+ 429:   add r0.z, -r0.z, l(1.000000)
+ 430:   max r0.z, r0.z, l(0)
+ 431:   sqrt r9.z, r0.z
+ 432:   mov r8.xy, r7.xyxx
+ 433:   mov r9.xy, r7.zwzz
+ 434:   dp3_sat r0.z, r8.xyzx, r9.xyzx
+ 435:   add r0.w, r4.z, -r5.w
+ 436:   mul r0.w, abs(r0.w), l(100.000000)
+ 437:   min r0.w, r0.w, l(1.000000)
+ 438:   add r0.w, -r0.w, l(1.000000)
+ 439:   mul r0.z, r0.w, r0.z
+ 440:   mul r0.w, r0.z, l(0.014076)
+ 441:   ld_structured r7.xyzw, r2.z, l(0), g0.xyzw
+ 442:   mov r6.zw, r7.yyyz
+ 443:   mad r8.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 444:   dp2 r1.y, r8.xyxx, r8.xyxx
+ 445:   add r1.y, -r1.y, l(1.000000)
+ 446:   max r1.y, r1.y, l(0)
+ 447:   sqrt r9.z, r1.y
+ 448:   dp2 r1.y, r8.zwzz, r8.zwzz
+ 449:   add r1.y, -r1.y, l(1.000000)
+ 450:   max r1.y, r1.y, l(0)
+ 451:   sqrt r10.z, r1.y
+ 452:   mov r9.xy, r8.xyxx
+ 453:   mov r10.xy, r8.zwzz
+ 454:   dp3_sat r1.y, r9.xyzx, r10.xyzx
+ 455:   add r1.z, r4.z, -r7.w
+ 456:   mul r1.z, abs(r1.z), l(100.000000)
+ 457:   min r1.z, r1.z, l(1.000000)
+ 458:   add r1.z, -r1.z, l(1.000000)
+ 459:   mul r1.y, r1.z, r1.y
+ 460:   mul r1.y, r1.y, l(0.022439)
+ 461:   mul r1.z, r1.y, r7.x
+ 462:   mad r0.w, r5.x, r0.w, r1.z
+ 463:   mad r0.z, r0.z, l(0.014076), r1.y
+ 464:   ld_structured r5.xyzw, r3.z, l(0), g0.xyzw
+ 465:   mov r6.zw, r5.yyyz
+ 466:   mad r7.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 467:   dp2 r1.y, r7.xyxx, r7.xyxx
+ 468:   add r1.y, -r1.y, l(1.000000)
+ 469:   max r1.y, r1.y, l(0)
+ 470:   sqrt r8.z, r1.y
+ 471:   dp2 r1.y, r7.zwzz, r7.zwzz
+ 472:   add r1.y, -r1.y, l(1.000000)
+ 473:   max r1.y, r1.y, l(0)
+ 474:   sqrt r9.z, r1.y
+ 475:   mov r8.xy, r7.xyxx
+ 476:   mov r9.xy, r7.zwzz
+ 477:   dp3_sat r1.y, r8.xyzx, r9.xyzx
+ 478:   add r1.z, r4.z, -r5.w
+ 479:   mul r1.z, abs(r1.z), l(100.000000)
+ 480:   min r1.z, r1.z, l(1.000000)
+ 481:   add r1.z, -r1.z, l(1.000000)
+ 482:   mul r1.y, r1.z, r1.y
+ 483:   mul r1.z, r1.y, l(0.033613)
+ 484:   mad r0.w, r5.x, r1.z, r0.w
+ 485:   mad r0.z, r1.y, l(0.033613), r0.z
+ 486:   ld_structured r5.xyzw, r2.w, l(0), g0.xyzw
+ 487:   mov r6.zw, r5.yyyz
+ 488:   mad r7.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 489:   dp2 r1.y, r7.xyxx, r7.xyxx
+ 490:   add r1.y, -r1.y, l(1.000000)
+ 491:   max r1.y, r1.y, l(0)
+ 492:   sqrt r8.z, r1.y
+ 493:   dp2 r1.y, r7.zwzz, r7.zwzz
+ 494:   add r1.y, -r1.y, l(1.000000)
+ 495:   max r1.y, r1.y, l(0)
+ 496:   sqrt r9.z, r1.y
+ 497:   mov r8.xy, r7.xyxx
+ 498:   mov r9.xy, r7.zwzz
+ 499:   dp3_sat r1.y, r8.xyzx, r9.xyzx
+ 500:   add r1.z, r4.z, -r5.w
+ 501:   mul r1.z, abs(r1.z), l(100.000000)
+ 502:   min r1.z, r1.z, l(1.000000)
+ 503:   add r1.z, -r1.z, l(1.000000)
+ 504:   mul r1.y, r1.z, r1.y
+ 505:   mul r1.z, r1.y, l(0.047318)
+ 506:   mad r0.w, r5.x, r1.z, r0.w
+ 507:   mad r0.z, r1.y, l(0.047318), r0.z
+ 508:   ld_structured r5.xyzw, r3.w, l(0), g0.xyzw
+ 509:   mov r6.zw, r5.yyyz
+ 510:   mad r7.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 511:   dp2 r1.y, r7.xyxx, r7.xyxx
+ 512:   add r1.y, -r1.y, l(1.000000)
+ 513:   max r1.y, r1.y, l(0)
+ 514:   sqrt r8.z, r1.y
+ 515:   dp2 r1.y, r7.zwzz, r7.zwzz
+ 516:   add r1.y, -r1.y, l(1.000000)
+ 517:   max r1.y, r1.y, l(0)
+ 518:   sqrt r9.z, r1.y
+ 519:   mov r8.xy, r7.xyxx
+ 520:   mov r9.xy, r7.zwzz
+ 521:   dp3_sat r1.y, r8.xyzx, r9.xyzx
+ 522:   add r1.z, r4.z, -r5.w
+ 523:   mul r1.z, abs(r1.z), l(100.000000)
+ 524:   min r1.z, r1.z, l(1.000000)
+ 525:   add r1.z, -r1.z, l(1.000000)
+ 526:   mul r1.y, r1.z, r1.y
+ 527:   mul r1.z, r1.y, l(0.062595)
+ 528:   mad r0.w, r5.x, r1.z, r0.w
+ 529:   mad r0.z, r1.y, l(0.062595), r0.z
+ 530:   iadd r5.xyzw, r1.xxxx, l(5, 9, 11, 13)
+ 531:   ld_structured r7.xyzw, r5.x, l(0), g0.xyzw
+ 532:   mov r6.zw, r7.yyyz
+ 533:   mad r8.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 534:   dp2 r1.y, r8.xyxx, r8.xyxx
+ 535:   add r1.y, -r1.y, l(1.000000)
+ 536:   max r1.y, r1.y, l(0)
+ 537:   sqrt r9.z, r1.y
+ 538:   dp2 r1.y, r8.zwzz, r8.zwzz
+ 539:   add r1.y, -r1.y, l(1.000000)
+ 540:   max r1.y, r1.y, l(0)
+ 541:   sqrt r10.z, r1.y
+ 542:   mov r9.xy, r8.xyxx
+ 543:   mov r10.xy, r8.zwzz
+ 544:   dp3_sat r1.y, r9.xyzx, r10.xyzx
+ 545:   add r1.z, r4.z, -r7.w
+ 546:   mul r1.z, abs(r1.z), l(100.000000)
+ 547:   min r1.z, r1.z, l(1.000000)
+ 548:   add r1.z, -r1.z, l(1.000000)
+ 549:   mul r1.y, r1.z, r1.y
+ 550:   mul r1.z, r1.y, l(0.077812)
+ 551:   mad r0.w, r7.x, r1.z, r0.w
+ 552:   mad r0.z, r1.y, l(0.077812), r0.z
+ 553:   iadd r7.xyzw, r5.xyzw, l(1, 1, 1, 1)
+ 554:   ld_structured r8.xyzw, r7.x, l(0), g0.xyzw
+ 555:   mov r6.zw, r8.yyyz
+ 556:   mad r9.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 557:   dp2 r1.y, r9.xyxx, r9.xyxx
+ 558:   add r1.y, -r1.y, l(1.000000)
+ 559:   max r1.y, r1.y, l(0)
+ 560:   sqrt r10.z, r1.y
+ 561:   dp2 r1.y, r9.zwzz, r9.zwzz
+ 562:   add r1.y, -r1.y, l(1.000000)
+ 563:   max r1.y, r1.y, l(0)
+ 564:   sqrt r11.z, r1.y
+ 565:   mov r10.xy, r9.xyxx
+ 566:   mov r11.xy, r9.zwzz
+ 567:   dp3_sat r1.y, r10.xyzx, r11.xyzx
+ 568:   add r1.z, r4.z, -r8.w
+ 569:   mul r1.z, abs(r1.z), l(100.000000)
+ 570:   min r1.z, r1.z, l(1.000000)
+ 571:   add r1.z, -r1.z, l(1.000000)
+ 572:   mul r1.y, r1.z, r1.y
+ 573:   mul r1.z, r1.y, l(0.090898)
+ 574:   mad r0.w, r8.x, r1.z, r0.w
+ 575:   mad r0.z, r1.y, l(0.090898), r0.z
+ 576:   ld_structured r2.xyzw, r2.x, l(0), g0.xyzw
+ 577:   mov r6.zw, r2.yyyz
+ 578:   mad r8.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 579:   dp2 r1.y, r8.xyxx, r8.xyxx
+ 580:   add r1.y, -r1.y, l(1.000000)
+ 581:   max r1.y, r1.y, l(0)
+ 582:   sqrt r9.z, r1.y
+ 583:   dp2 r1.y, r8.zwzz, r8.zwzz
+ 584:   add r1.y, -r1.y, l(1.000000)
+ 585:   max r1.y, r1.y, l(0)
+ 586:   sqrt r10.z, r1.y
+ 587:   mov r9.xy, r8.xyxx
+ 588:   mov r10.xy, r8.zwzz
+ 589:   dp3_sat r1.y, r9.xyzx, r10.xyzx
+ 590:   add r1.z, -r2.w, r4.z
+ 591:   mul r1.z, abs(r1.z), l(100.000000)
+ 592:   min r1.z, r1.z, l(1.000000)
+ 593:   add r1.z, -r1.z, l(1.000000)
+ 594:   mul r1.y, r1.z, r1.y
+ 595:   mul r1.z, r1.y, l(0.099783)
+ 596:   mad r0.w, r2.x, r1.z, r0.w
+ 597:   mad r0.z, r1.y, l(0.099783), r0.z
+ 598:   ld_structured r2.xyzw, r3.x, l(0), g0.xyzw
+ 599:   mov r6.zw, r2.yyyz
+ 600:   mad r8.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 601:   dp2 r1.y, r8.xyxx, r8.xyxx
+ 602:   add r1.y, -r1.y, l(1.000000)
+ 603:   max r1.y, r1.y, l(0)
+ 604:   sqrt r9.z, r1.y
+ 605:   dp2 r1.y, r8.zwzz, r8.zwzz
+ 606:   add r1.y, -r1.y, l(1.000000)
+ 607:   max r1.y, r1.y, l(0)
+ 608:   sqrt r10.z, r1.y
+ 609:   mov r9.xy, r8.xyxx
+ 610:   mov r10.xy, r8.zwzz
+ 611:   dp3_sat r1.y, r9.xyzx, r10.xyzx
+ 612:   add r1.z, -r2.w, r4.z
+ 613:   mul r1.z, abs(r1.z), l(100.000000)
+ 614:   min r1.z, r1.z, l(1.000000)
+ 615:   add r1.z, -r1.z, l(1.000000)
+ 616:   mul r1.y, r1.z, r1.y
+ 617:   mul r1.z, r1.y, l(0.102934)
+ 618:   mad r0.w, r2.x, r1.z, r0.w
+ 619:   mad r0.z, r1.y, l(0.102934), r0.z
+ 620:   iadd r1.y, r3.y, l(9)
+ 621:   ld_structured r2.xyzw, r1.y, l(0), g0.xyzw
+ 622:   mov r6.zw, r2.yyyz
+ 623:   mad r3.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 624:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 625:   add r1.y, -r1.y, l(1.000000)
+ 626:   max r1.y, r1.y, l(0)
+ 627:   sqrt r8.z, r1.y
+ 628:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 629:   add r1.y, -r1.y, l(1.000000)
+ 630:   max r1.y, r1.y, l(0)
+ 631:   sqrt r9.z, r1.y
+ 632:   mov r8.xy, r3.xyxx
+ 633:   mov r9.xy, r3.zwzz
+ 634:   dp3_sat r1.y, r8.xyzx, r9.xyzx
+ 635:   add r1.z, -r2.w, r4.z
+ 636:   mul r1.z, abs(r1.z), l(100.000000)
+ 637:   min r1.z, r1.z, l(1.000000)
+ 638:   add r1.z, -r1.z, l(1.000000)
+ 639:   mul r1.y, r1.z, r1.y
+ 640:   mul r1.z, r1.y, l(0.099783)
+ 641:   mad r0.w, r2.x, r1.z, r0.w
+ 642:   mad r0.z, r1.y, l(0.099783), r0.z
+ 643:   ld_structured r2.xyzw, r7.y, l(0), g0.xyzw
+ 644:   mov r6.zw, r2.yyyz
+ 645:   mad r3.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 646:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 647:   add r1.y, -r1.y, l(1.000000)
+ 648:   max r1.y, r1.y, l(0)
+ 649:   sqrt r8.z, r1.y
+ 650:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 651:   add r1.y, -r1.y, l(1.000000)
+ 652:   max r1.y, r1.y, l(0)
+ 653:   sqrt r9.z, r1.y
+ 654:   mov r8.xy, r3.xyxx
+ 655:   mov r9.xy, r3.zwzz
+ 656:   dp3_sat r1.y, r8.xyzx, r9.xyzx
+ 657:   add r1.z, -r2.w, r4.z
+ 658:   mul r1.z, abs(r1.z), l(100.000000)
+ 659:   min r1.z, r1.z, l(1.000000)
+ 660:   add r1.z, -r1.z, l(1.000000)
+ 661:   mul r1.y, r1.z, r1.y
+ 662:   mul r1.z, r1.y, l(0.090898)
+ 663:   mad r0.w, r2.x, r1.z, r0.w
+ 664:   mad r0.z, r1.y, l(0.090898), r0.z
+ 665:   ld_structured r2.xyzw, r5.z, l(0), g0.xyzw
+ 666:   mov r6.zw, r2.yyyz
+ 667:   mad r3.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 668:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 669:   add r1.y, -r1.y, l(1.000000)
+ 670:   max r1.y, r1.y, l(0)
+ 671:   sqrt r5.z, r1.y
+ 672:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 673:   add r1.y, -r1.y, l(1.000000)
+ 674:   max r1.y, r1.y, l(0)
+ 675:   sqrt r8.z, r1.y
+ 676:   mov r5.xy, r3.xyxx
+ 677:   mov r8.xy, r3.zwzz
+ 678:   dp3_sat r1.y, r5.xyzx, r8.xyzx
+ 679:   add r1.z, -r2.w, r4.z
+ 680:   mul r1.z, abs(r1.z), l(100.000000)
+ 681:   min r1.z, r1.z, l(1.000000)
+ 682:   add r1.z, -r1.z, l(1.000000)
+ 683:   mul r1.y, r1.z, r1.y
+ 684:   mul r1.z, r1.y, l(0.077812)
+ 685:   mad r0.w, r2.x, r1.z, r0.w
+ 686:   mad r0.z, r1.y, l(0.077812), r0.z
+ 687:   ld_structured r2.xyzw, r7.z, l(0), g0.xyzw
+ 688:   mov r6.zw, r2.yyyz
+ 689:   mad r3.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 690:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 691:   add r1.y, -r1.y, l(1.000000)
+ 692:   max r1.y, r1.y, l(0)
+ 693:   sqrt r5.z, r1.y
+ 694:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 695:   add r1.y, -r1.y, l(1.000000)
+ 696:   max r1.y, r1.y, l(0)
+ 697:   sqrt r7.z, r1.y
+ 698:   mov r5.xy, r3.xyxx
+ 699:   mov r7.xy, r3.zwzz
+ 700:   dp3_sat r1.y, r5.xyzx, r7.xyzx
+ 701:   add r1.z, -r2.w, r4.z
+ 702:   mul r1.z, abs(r1.z), l(100.000000)
+ 703:   min r1.z, r1.z, l(1.000000)
+ 704:   add r1.z, -r1.z, l(1.000000)
+ 705:   mul r1.y, r1.z, r1.y
+ 706:   mul r1.z, r1.y, l(0.062595)
+ 707:   mad r0.w, r2.x, r1.z, r0.w
+ 708:   mad r0.z, r1.y, l(0.062595), r0.z
+ 709:   ld_structured r2.xyzw, r5.w, l(0), g0.xyzw
+ 710:   mov r6.zw, r2.yyyz
+ 711:   mad r3.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 712:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 713:   add r1.y, -r1.y, l(1.000000)
+ 714:   max r1.y, r1.y, l(0)
+ 715:   sqrt r5.z, r1.y
+ 716:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 717:   add r1.y, -r1.y, l(1.000000)
+ 718:   max r1.y, r1.y, l(0)
+ 719:   sqrt r7.z, r1.y
+ 720:   mov r5.xy, r3.xyxx
+ 721:   mov r7.xy, r3.zwzz
+ 722:   dp3_sat r1.y, r5.xyzx, r7.xyzx
+ 723:   add r1.z, -r2.w, r4.z
+ 724:   mul r1.z, abs(r1.z), l(100.000000)
+ 725:   min r1.z, r1.z, l(1.000000)
+ 726:   add r1.z, -r1.z, l(1.000000)
+ 727:   mul r1.y, r1.z, r1.y
+ 728:   mul r1.z, r1.y, l(0.047318)
+ 729:   mad r0.w, r2.x, r1.z, r0.w
+ 730:   mad r0.z, r1.y, l(0.047318), r0.z
+ 731:   ld_structured r2.xyzw, r7.w, l(0), g0.xyzw
+ 732:   mov r6.zw, r2.yyyz
+ 733:   mad r3.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 734:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 735:   add r1.y, -r1.y, l(1.000000)
+ 736:   max r1.y, r1.y, l(0)
+ 737:   sqrt r5.z, r1.y
+ 738:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 739:   add r1.y, -r1.y, l(1.000000)
+ 740:   max r1.y, r1.y, l(0)
+ 741:   sqrt r7.z, r1.y
+ 742:   mov r5.xy, r3.xyxx
+ 743:   mov r7.xy, r3.zwzz
+ 744:   dp3_sat r1.y, r5.xyzx, r7.xyzx
+ 745:   add r1.z, -r2.w, r4.z
+ 746:   mul r1.z, abs(r1.z), l(100.000000)
+ 747:   min r1.z, r1.z, l(1.000000)
+ 748:   add r1.z, -r1.z, l(1.000000)
+ 749:   mul r1.y, r1.z, r1.y
+ 750:   mul r1.z, r1.y, l(0.033613)
+ 751:   mad r0.w, r2.x, r1.z, r0.w
+ 752:   mad r0.z, r1.y, l(0.033613), r0.z
+ 753:   iadd r1.y, r1.x, l(15)
+ 754:   ld_structured r2.xyzw, r1.y, l(0), g0.xyzw
+ 755:   mov r6.zw, r2.yyyz
+ 756:   mad r3.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 757:   dp2 r1.z, r3.xyxx, r3.xyxx
+ 758:   add r1.z, -r1.z, l(1.000000)
+ 759:   max r1.z, r1.z, l(0)
+ 760:   sqrt r5.z, r1.z
+ 761:   dp2 r1.z, r3.zwzz, r3.zwzz
+ 762:   add r1.z, -r1.z, l(1.000000)
+ 763:   max r1.z, r1.z, l(0)
+ 764:   sqrt r7.z, r1.z
+ 765:   mov r5.xy, r3.xyxx
+ 766:   mov r7.xy, r3.zwzz
+ 767:   dp3_sat r1.z, r5.xyzx, r7.xyzx
+ 768:   add r2.y, -r2.w, r4.z
+ 769:   mul r2.y, abs(r2.y), l(100.000000)
+ 770:   min r2.y, r2.y, l(1.000000)
+ 771:   add r2.y, -r2.y, l(1.000000)
+ 772:   mul r1.z, r1.z, r2.y
+ 773:   mul r2.y, r1.z, l(0.022439)
+ 774:   mad r0.w, r2.x, r2.y, r0.w
+ 775:   mad r0.z, r1.z, l(0.022439), r0.z
+ 776:   iadd r1.y, r1.y, l(1)
+ 777:   ld_structured r2.xyzw, r1.y, l(0), g0.xyzw
+ 778:   mov r6.zw, r2.yyyz
+ 779:   mad r3.xyzw, r6.xyzw, l(2.000000, 2.000000, 2.000000, 2.000000), l(-1.000000, -1.000000, -1.000000, -1.000000)
+ 780:   dp2 r1.y, r3.xyxx, r3.xyxx
+ 781:   add r1.y, -r1.y, l(1.000000)
+ 782:   max r1.y, r1.y, l(0)
+ 783:   sqrt r5.z, r1.y
+ 784:   dp2 r1.y, r3.zwzz, r3.zwzz
+ 785:   add r1.y, -r1.y, l(1.000000)
+ 786:   max r1.y, r1.y, l(0)
+ 787:   sqrt r6.z, r1.y
+ 788:   mov r5.xy, r3.xyxx
+ 789:   mov r6.xy, r3.zwzz
+ 790:   dp3_sat r1.y, r5.xyzx, r6.xyzx
+ 791:   add r1.z, -r2.w, r4.z
+ 792:   mul r1.z, abs(r1.z), l(100.000000)
+ 793:   min r1.z, r1.z, l(1.000000)
+ 794:   add r1.z, -r1.z, l(1.000000)
+ 795:   mul r1.y, r1.z, r1.y
+ 796:   mul r1.z, r1.y, l(0.014076)
+ 797:   mad r0.w, r2.x, r1.z, r0.w
+ 798:   mad r0.z, r1.y, l(0.014076), r0.z
+ 799:   div r0.z, r0.w, r0.z
+ 800:   store_structured g1.x, r1.x, l(0), r0.z
+ 801: endif
+ 802: sync_g_t
+ 803: udiv r0.z, null, vThreadIDInGroupFlattened.x, cb0[1395].z
+ 804: iadd r0.x, -r0.x, r0.y
+ 805: ilt r0.y, l(0), r0.x
+ 806: ilt r0.w, r0.x, l(0)
+ 807: iadd r0.y, -r0.y, r0.w
+ 808: iadd r0.w, r0.z, l(1)
+ 809: ld_structured r0.w, r0.w, l(0), g1.xxxx
+ 810: itof r0.yz, r0.yyzy
+ 811: add r0.y, r0.y, r0.z
+ 812: ftoi r0.y, r0.y
+ 813: iadd r0.y, r0.y, l(1)
+ 814: ld_structured r0.y, r0.y, l(0), g1.xxxx
+ 815: imax r0.x, -r0.x, r0.x
+ 816: itof r0.x, r0.x
+ 817: utof r0.z, cb0[1395].z
+ 818: div r0.x, r0.x, r0.z
+ 819: add r0.y, -r0.w, r0.y
+ 820: mad r0.x, r0.x, r0.y, r0.w
+ 821: store_uav_typed u0.xyzw, vThreadID.xyyy, r0.xxxx
+ 822: ret

@@ -1,0 +1,8 @@
+open <Result: 'Success'>
+capture <Result: 'Success'>
+actions 1105
+counters ['gpu', 'samples', 'vs', 'ps', 'cs', 'prims', 'rast', 'rinv']
+run 0 8840
+run 1 8840
+run 2 8840
+done

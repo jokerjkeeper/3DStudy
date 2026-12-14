@@ -5,6 +5,7 @@
 - 分析文件：
   - [`docs/a_rdc_frame_analysis.md`](docs/a_rdc_frame_analysis.md)（戰棋遊戲「勝敗條件」畫面，D3D12；效能與浪費）
   - [`docs/girl_rdc_toon_bloom.md`](docs/girl_rdc_toon_bloom.md)（3D 二次元角色，D3D11；卡通渲染、描邊、Bloom、DC 分配）
+  - [`girl/分析報告.md`](girl/分析報告.md)（girl.rdc 效能與技術：逐事件 GPU 時間、overdraw、陰影、GTAO、優化建議；圖文版 `girl/report/index.html`）
   - [`docs/rdc_unity_rebuild_guide.md`](docs/rdc_unity_rebuild_guide.md)（方法整理：從抓幀還原角色渲染到 Unity，可套用到其他遊戲）
 - 工具腳本：`D:\Git\games\tools\renderdoc\`（留在 games repo）
 - 其他分析：[`sp1-perf/分析報告.md`](sp1-perf/分析報告.md)（Super1 第一關一幀）、[`renderdoc_20260523/分析報告.md`](renderdoc_20260523/分析報告.md)（2D 原型格線烘焙開／關）

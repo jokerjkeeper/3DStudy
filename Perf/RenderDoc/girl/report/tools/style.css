@@ -1,0 +1,57 @@
+
+:root { color-scheme: light; --surface:#ffffff; --surface-2:#f6f6f4; --text:#191919; --text-2:#666666;
+  --line:#e4e4e0; --series-1:#257de0; --series-2:#f47230; --accent:#ec4647;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#008a17; --c7:#6a4ce2; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --surface:#191919; --surface-2:#232323; --text:#efefef; --text-2:#9c9c9c; --line:#333; --series-1:#338ced; --series-2:#e76624; --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23; --c7:#9887ef; } }
+* { box-sizing:border-box }
+body { margin:0; background:var(--surface); color:var(--text); font:16px/1.75 "Microsoft JhengHei","PingFang TC",sans-serif; }
+main { max-width:1080px; margin:0 auto; padding:32px 24px 80px }
+h1 { font-size:30px; line-height:1.35; margin:8px 0 4px }
+h2 { font-size:23px; margin:56px 0 12px; padding-top:16px; border-top:1px solid var(--line) }
+h3 { font-size:19px; margin:32px 0 8px }
+.sub { color:var(--text-2); margin:0 0 24px }
+table { border-collapse:collapse; width:100%; margin:12px 0 20px; font-size:15px }
+th,td { border-bottom:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top }
+th { color:var(--text-2); font-weight:600 }
+td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap }
+.tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; margin:16px 0 }
+.tile { background:var(--surface-2); border-radius:10px; padding:14px 16px }
+.tile b { display:block; font-size:28px; line-height:1.2 }
+.tile span { color:var(--text-2); font-size:14px }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px }
+.grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:10px }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:12px }
+@media (max-width:760px) { .grid2,.grid3,.grid4 { grid-template-columns:1fr 1fr } }
+figure { margin:0 }
+figure img { width:100%; display:block; border-radius:6px; background:#000; border:1px solid var(--line) }
+figcaption { font-size:13.5px; color:var(--text-2); margin-top:4px; line-height:1.5 }
+figure.wide { margin:14px 0 }
+.note { background:var(--surface-2); border-left:4px solid var(--series-1); padding:10px 14px; border-radius:4px; margin:14px 0; font-size:15px }
+.warn { border-left-color:var(--series-2) }
+.take { border-left-color:#008a17 }
+.chart { width:100%; height:auto; display:block; margin:8px 0 4px }
+.chart .grid { stroke:var(--line); stroke-width:1 }
+.chart .axis { fill:var(--text-2); font-size:12px }
+.chart .lab { fill:var(--text); font-size:13px }
+.chart .val { fill:var(--text-2); font-size:12.5px; font-variant-numeric:tabular-nums }
+.chart .bar { fill:var(--series-1) }
+.chart .bar.hl { fill:var(--series-2) }
+.chart .hit { fill:transparent }
+.chart .row:hover .hit { fill:var(--surface-2) }
+.legend { display:flex; gap:18px; font-size:14px; color:var(--text-2) }
+.legend i { display:inline-block; width:12px; height:12px; border-radius:3px; margin-right:6px; vertical-align:-1px }
+#tip { position:fixed; pointer-events:none; background:var(--text); color:var(--surface); font-size:13px; padding:5px 9px; border-radius:6px; opacity:0; transition:opacity .1s; max-width:360px }
+code { background:var(--surface-2); padding:1px 5px; border-radius:4px; font-size:.92em }
+nav.toc { background:var(--surface-2); border-radius:10px; padding:12px 18px; font-size:15px }
+nav.toc ol { margin:4px 0; padding-left:22px }
+details { margin:10px 0 }
+summary { cursor:pointer; color:var(--text-2) }
+.tabs { position:sticky; top:0; z-index:5; background:var(--surface); display:flex; gap:4px; border-bottom:1px solid var(--line); margin:0 -24px 8px; padding:10px 24px 0 }
+.tabs button { font:inherit; font-size:15px; border:1px solid var(--line); border-bottom:none; background:var(--surface-2); color:var(--text-2); padding:7px 16px; border-radius:8px 8px 0 0; cursor:pointer }
+.tabs button[aria-selected=true] { background:var(--surface); color:var(--text); font-weight:700; border-color:var(--line); margin-bottom:-1px; border-bottom:1px solid var(--surface) }
+.legend.wrap { flex-wrap:wrap; gap:8px 18px; margin-top:10px }
+.chart .fb { stroke:var(--text-2); stroke-dasharray:3 3; stroke-width:1 }
+.chart .xh { stroke:var(--text); stroke-width:1 }
+td.hot { color:var(--series-2); font-weight:700 }
+h4 { font-size:15px; margin:18px 0 0; color:var(--text-2); font-weight:600 }
+.shots figure img { background:#000 }
