@@ -8,3 +8,6 @@
 RenderDoc/renderdoc-mcp-export/
 # 報告產生腳本的中間資料
 __pycache__/
+*.exr
+# girl.rdc 匯出的中間畫面原圖（報告用的 jpg 在 report/img/）
+RenderDoc/girl/data/img/
